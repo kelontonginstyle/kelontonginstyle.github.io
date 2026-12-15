@@ -2328,17 +2328,23 @@
       container.innerHTML = matched.map((o) => buildTrackingCard(o)).join("");
     }
 
-    function buildTrackingCard(o) {
-      const status = String(o.status || "PENDING").toUpperCase();
+        function buildTrackingCard(o) {
+      const status = String(o.status || "WEB_NEW").toUpperCase();
       let badgeClass = "st-pending";
-      let badgeText = status === "WEB_NEW" ? "🔔 Pesanan Baru (Menunggu Konfirmasi)" : "⏳ Dijadwalkan Antar";
+      let badgeText = "🔔 Menunggu Konfirmasi Toko";
       let stepLevel = 1;
 
-      if (status === "DELIVERED" || status === "SELESAI") {
+      if (status === "DELIVERED" || status === "SETTLED" || status === "SELESAI") {
         badgeClass = "st-delivered";
         badgeText = "✅ Sudah Diterima";
         stepLevel = 3;
-      } else if (status === "SHIPPING" || status === "ON_DELIVERY" || status === "DIKIRIM" || status === "PROCESS") {
+      } else if (
+        status === "PENDING" ||
+        status === "SHIPPING" ||
+        status === "ON_DELIVERY" ||
+        status === "DIKIRIM" ||
+        status === "PROCESS"
+      ) {
         badgeClass = "st-process";
         badgeText = "🚚 Sedang Dikirim Kurir";
         stepLevel = 2;
@@ -2347,6 +2353,11 @@
         badgeText = "❌ Dibatalkan";
         stepLevel = 0;
       }
+
+      const rawAddress = String(o.address || "-");
+      const mapsMatch = rawAddress.match(/(https?:\/\/(?:www\.)?(?:google\.com\/maps|maps\.app\.goo\.gl)\S+)/i);
+      const mapsUrl = mapsMatch ? mapsMatch[1] : "";
+      const cleanAddress = rawAddress.replace(/\s*\|\s*Maps:\s*https?:\/\/\S+/i, "").trim() || "-";
 
       const itemsSummary = Array.isArray(o.items) && o.items.length > 0
         ? o.items.map((it) => `${it.qty}x ${it.name}`).join(", ")
@@ -2385,7 +2396,10 @@
 
           <div style="font-size:12px; color:var(--text-main); margin-top:8px; padding-top:8px; border-top:1px solid var(--border-soft);">
             <div><strong>Jadwal Antar:</strong> ${o.deliveryDate || "-"} • Jam ${o.deliveryTime || "-"} (Rute #${o.routeSeq || 1})</div>
-            <div style="margin-top:3px;"><strong>Alamat:</strong> ${o.address || "-"}</div>
+            <div style="margin-top:3px;">
+              <strong>Alamat:</strong> ${cleanAddress}
+              ${mapsUrl ? ` <a href="${mapsUrl}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700; text-decoration:underline; margin-left:4px;">🗺️ Lihat Titik Peta ↗</a>` : ""}
+            </div>
             <div style="margin-top:3px; color:var(--text-muted);"><strong>Barang:</strong> ${itemsSummary}</div>
             <div style="margin-top:6px; font-size:13.5px; font-weight:800; color:var(--primary-dark);">
               Total Tagihan: ${formatRupiah(o.totalAmount)}
@@ -2394,7 +2408,6 @@
         </div>
       `;
     }
-
     // Inisialisasi awal
     fetchCatalog();
     setInterval(fetchCatalog, 30000);
