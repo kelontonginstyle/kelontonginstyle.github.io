@@ -31,32 +31,36 @@
       --danger: #DC2626;
       --danger-soft: #FEE2E2;
       --text-main: #1A2B3C;
-      --text-muted: #52657A;
+      --text-muted: #475569;
       --border-soft: #DCE7F2;
-      --shadow-card: 0 4px 16px rgba(30, 78, 140, 0.06);
+      --shadow-card: 0 4px 16px rgba(30, 78, 140, 0.07);
       --shadow-modal: 0 20px 45px rgba(15, 23, 42, 0.25);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      font-size: 16px;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.45;
-      padding-bottom: 96px;
+      line-height: 1.5;
+      padding-bottom: 112px;
     }
 
     .container {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 14px;
     }
 
     /* Sticky Top Header (Responsive Mobile & Tablet) */
     header {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
       position: sticky;
@@ -68,7 +72,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 0;
+      padding: 11px 0;
       gap: 10px;
     }
 
@@ -88,8 +92,8 @@
     }
 
     .brand-logo-img {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       object-fit: cover;
       border: 1px solid var(--border-soft);
@@ -98,8 +102,8 @@
     }
 
     .brand-fallback {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), #4A90D9);
       color: #FFFFFF;
@@ -107,12 +111,12 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 17px;
       flex-shrink: 0;
     }
 
     .brand-name {
-      font-size: 15.5px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--primary-dark);
       display: block;
@@ -123,7 +127,7 @@
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
       font-weight: 500;
       display: block;
@@ -143,11 +147,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 8px 13px;
+      gap: 6px;
+      padding: 10px 15px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
+      font-weight: 800;
+      font-size: 13.5px;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
@@ -172,8 +176,8 @@
     .btn-promo-nav:hover { background: #E9D5FF; }
 
     .btn-wa-circle {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: var(--mint-soft);
       color: var(--wa-green);
@@ -181,20 +185,20 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      font-size: 17px;
+      font-size: 20px;
       border: 1px solid #BBF7D0;
       flex-shrink: 0;
     }
 
-    /* Mobile Header Layout (<= 600px) agar tidak bertabrakan */
+    /* Mobile Header Layout (<= 600px) */
     @media (max-width: 600px) {
       .nav-inner {
         flex-wrap: wrap;
-        padding: 9px 0 10px;
-        gap: 8px;
+        padding: 10px 0 11px;
+        gap: 9px;
       }
       .brand {
-        flex: 1 1 calc(100% - 48px);
+        flex: 1 1 calc(100% - 54px);
         order: 1;
       }
       .nav-right {
@@ -205,39 +209,39 @@
       }
       .btn-promo-nav {
         order: 3;
-        flex: 1 1 calc(50% - 4px);
-        padding: 7px 10px;
-        border-radius: 10px;
+        flex: 1 1 calc(50% - 4.5px);
+        padding: 10px 12px;
+        border-radius: 12px;
       }
       .btn-track {
         order: 4;
-        flex: 1 1 calc(50% - 4px);
-        padding: 7px 10px;
-        border-radius: 10px;
+        flex: 1 1 calc(50% - 4.5px);
+        padding: 10px 12px;
+        border-radius: 12px;
       }
     }
 
     /* Voucher & Promo UI */
     .voucher-box {
       background: #FAF5FF;
-      border: 1px dashed #C084FC;
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 12px;
+      border: 1.5px dashed #C084FC;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
     }
 
     .voucher-row {
       display: flex;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .voucher-card-item {
       border: 1.5px solid #E9D5FF;
       background: #FAF5FF;
       border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
     }
 
     .voucher-badge-code {
@@ -245,10 +249,10 @@
       background: #7E22CE;
       color: #FFFFFF;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 7px;
+      padding: 4px 10px;
+      border-radius: 8px;
     }
 
     /* Info Strip & Search Hero */
@@ -268,20 +272,20 @@
     .info-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 11px;
+      gap: 6px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
     }
 
     .pill-blue { background: var(--primary-soft); color: var(--primary-dark); }
-    .pill-gray { background: #EEF3F8; color: var(--text-muted); }
+    .pill-gray { background: #EEF3F8; color: var(--text-main); }
     .pill-live { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
 
     .dot-live {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #10B981;
       animation: pulse 1.8s infinite;
@@ -299,11 +303,11 @@
 
     .search-box {
       width: 100%;
-      padding: 11px 16px 11px 38px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
+      padding: 13px 16px 13px 42px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
       background: #FFFFFF;
-      font-size: 14px;
+      font-size: 15.5px;
       color: var(--text-main);
       outline: none;
       transition: 0.15s;
@@ -311,35 +315,35 @@
 
     .search-box:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.14);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.16);
     }
 
     .search-icon {
       position: absolute;
-      left: 13px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: #8FA3B8;
-      font-size: 14px;
+      color: #64748B;
+      font-size: 16px;
     }
 
     .cat-chips {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      padding-bottom: 3px;
       scrollbar-width: none;
     }
 
     .cat-chips::-webkit-scrollbar { display: none; }
 
     .chip {
-      padding: 7px 14px;
+      padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--border-soft);
       background: #FFFFFF;
-      color: var(--text-muted);
-      font-size: 12px;
+      color: var(--text-main);
+      font-size: 13.5px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -352,21 +356,146 @@
       border-color: var(--primary);
     }
 
-    /* Catalog Grid */
-    .catalog-section { padding: 16px 0 28px; }
+    /* Catalog & Best Seller Carousel */
+    .catalog-section { padding: 14px 0 28px; }
+
+    .bestseller-section {
+      background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
+      border: 1.5px solid #FED7AA;
+      border-radius: 18px;
+      padding: 14px 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(234, 88, 12, 0.08);
+    }
+
+    .bestseller-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .bestseller-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .flame-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      animation: flameFlicker 1.4s infinite alternate ease-in-out;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.14) rotate(3deg); }
+    }
+
+    .bestseller-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #9A3412;
+      line-height: 1.2;
+    }
+
+    .bestseller-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #C2410C;
+      display: block;
+    }
+
+    .carousel-nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .carousel-arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #FDBA74;
+      background: #FFFFFF;
+      color: #C2410C;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+
+    .carousel-arrow-btn:hover {
+      background: #FFEDD5;
+    }
+
+    .bestseller-carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 2px 2px 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bestseller-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bestseller-carousel .product-card {
+      flex: 0 0 166px;
+      width: 166px;
+      scroll-snap-align: start;
+      border-color: #FED7AA;
+    }
+
+    @media (min-width: 640px) {
+      .bestseller-carousel .product-card {
+        flex: 0 0 198px;
+        width: 198px;
+      }
+    }
+
+    .badge-bestseller {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: linear-gradient(135deg, #F97316, #DC2626);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 3px 8px rgba(220, 38, 38, 0.32);
+      z-index: 2;
+    }
 
     .group-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 8px 0 12px;
+      margin: 10px 0 14px;
     }
 
-    .group-title { font-size: 15px; font-weight: 800; color: var(--text-main); }
+    .group-title { font-size: 17px; font-weight: 800; color: var(--text-main); }
     .group-count {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary-dark);
@@ -374,8 +503,15 @@
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+        gap: 14px;
+      }
     }
 
     .product-card {
@@ -390,7 +526,7 @@
     }
 
     .product-card:hover { transform: translateY(-2px); }
-    .product-card.out-of-stock { opacity: 0.72; }
+    .product-card.out-of-stock { opacity: 0.74; }
 
     .product-thumb {
       width: 100%;
@@ -411,7 +547,7 @@
     }
 
     .product-emoji {
-      font-size: 46px;
+      font-size: 54px;
       user-select: none;
     }
 
@@ -421,9 +557,9 @@
       left: 8px;
       background: var(--danger);
       color: #FFFFFF;
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       letter-spacing: 0.2px;
     }
@@ -434,10 +570,10 @@
       right: 8px;
       background: linear-gradient(135deg, #EF4444, #DC2626);
       color: #FFFFFF;
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 7px;
+      padding: 4px 8px;
+      border-radius: 8px;
       box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
     }
 
@@ -445,57 +581,59 @@
       position: absolute;
       bottom: 8px;
       left: 8px;
-      background: rgba(26, 43, 60, 0.82);
+      right: 8px;
+      background: rgba(26, 43, 60, 0.85);
       backdrop-filter: blur(4px);
       color: #FFFFFF;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      text-align: center;
     }
 
     .product-body {
-      padding: 11px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
     .product-cat {
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--primary);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .product-name {
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.3;
-      margin-bottom: 6px;
+      line-height: 1.32;
+      margin-bottom: 8px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 35px;
+      min-height: 40px;
     }
 
     .price-block {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .product-price-strike {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 600;
       color: #94A3B8;
       text-decoration: line-through;
-      line-height: 1.1;
-      margin-bottom: 1px;
+      line-height: 1.15;
+      margin-bottom: 2px;
     }
 
     .product-price {
-      font-size: 15px;
+      font-size: 17.5px;
       font-weight: 800;
       color: var(--primary-dark);
       line-height: 1.2;
@@ -506,9 +644,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
@@ -521,12 +659,13 @@
 
     .btn-add {
       width: 100%;
-      padding: 9px 10px;
-      border-radius: 10px;
+      min-height: 42px;
+      padding: 10px 12px;
+      border-radius: 12px;
       background: var(--primary);
       color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
       border: none;
       cursor: pointer;
       transition: 0.15s;
@@ -536,11 +675,12 @@
 
     .btn-disabled {
       width: 100%;
-      padding: 9px 10px;
-      border-radius: 10px;
+      min-height: 42px;
+      padding: 10px 12px;
+      border-radius: 12px;
       background: #E2E8F0;
       color: #64748B;
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 700;
       border: none;
       cursor: not-allowed;
@@ -550,18 +690,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border: 1px solid var(--primary-border);
-      border-radius: 10px;
-      padding: 3px;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 3px 5px;
       background: #F8FBFF;
+      min-height: 42px;
     }
 
     .qty-btn-circle {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: none;
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -569,12 +710,12 @@
       justify-content: center;
     }
 
-    .qty-minus { background: #E2E8F0; color: #334155; }
+    .qty-minus { background: #E2E8F0; color: #1E293B; }
     .qty-plus { background: var(--primary); color: #FFFFFF; }
-    .qty-val { font-size: 13px; font-weight: 800; color: var(--primary-dark); }
+    .qty-val { font-size: 15.5px; font-weight: 800; color: var(--primary-dark); }
 
     /* Info Toko Footer */
-    .info-section { padding: 10px 0 30px; }
+    .info-section { padding: 10px 0 34px; }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -589,9 +730,9 @@
       box-shadow: var(--shadow-card);
     }
 
-    .info-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; color: var(--primary-dark); }
-    .info-list { list-style: none; font-size: 13px; color: var(--text-main); }
-    .info-list li { padding: 6px 0; border-bottom: 1px solid #EEF3F8; }
+    .info-card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 10px; color: var(--primary-dark); }
+    .info-list { list-style: none; font-size: 14px; color: var(--text-main); }
+    .info-list li { padding: 7px 0; border-bottom: 1px solid #EEF3F8; }
     .info-list li:last-child { border-bottom: none; }
 
     /* Floating Bottom Cart Bar */
@@ -601,9 +742,9 @@
       left: 0;
       right: 0;
       background: #FFFFFF;
-      border-top: 1px solid var(--border-soft);
-      padding: 10px 16px;
-      box-shadow: 0 -6px 22px rgba(30, 78, 140, 0.09);
+      border-top: 1.5px solid var(--border-soft);
+      padding: 12px 14px;
+      box-shadow: 0 -6px 24px rgba(30, 78, 140, 0.12);
       z-index: 40;
     }
 
@@ -618,10 +759,10 @@
       gap: 10px;
     }
 
-    .cart-summary-info { min-width: 0; }
-    .cart-item-count { font-size: 11px; color: var(--text-muted); font-weight: 600; }
-    .cart-total-amount { font-size: 16px; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
-    .free-ship-note { font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .cart-summary-info { min-width: 0; flex: 1; }
+    .cart-item-count { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .cart-total-amount { font-size: 18.5px; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
+    .free-ship-note { font-size: 12px; font-weight: 700; margin-top: 2px; }
     .free-ship-pending { color: #D97706; }
     .free-ship-active { color: var(--wa-green); }
 
@@ -633,23 +774,24 @@
     }
 
     .btn-clear-cart {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
       background: var(--danger-soft);
       color: var(--danger);
       border: none;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 18px;
     }
 
     .btn-checkout-main {
       background: var(--primary);
       color: #FFFFFF;
       border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 13.5px;
+      border-radius: 14px;
+      padding: 12px 18px;
+      min-height: 46px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -663,7 +805,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(2px);
       display: none;
       align-items: flex-end;
@@ -676,17 +818,17 @@
     .modal-box {
       background: #FFFFFF;
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 92vh;
       overflow-y: auto;
       border-radius: 22px 22px 0 0;
-      padding: 20px 18px 26px;
+      padding: 20px 16px 28px;
       box-shadow: var(--shadow-modal);
     }
 
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; padding: 16px; }
-      .modal-box { border-radius: 20px; }
+      .modal-box { border-radius: 20px; padding: 22px 20px 26px; }
     }
 
     .modal-head {
@@ -694,18 +836,18 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border-soft);
     }
 
     .close-modal {
       background: #EEF3F8;
       border: none;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--text-main);
       cursor: pointer;
     }
 
@@ -715,46 +857,46 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 0;
+      padding: 11px 0;
       border-bottom: 1px solid #EEF3F8;
-      font-size: 13px;
+      font-size: 14.5px;
     }
 
     .summary-breakdown {
       background: #F4F8FB;
       border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 12px 0 16px;
-      font-size: 13px;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0 18px;
+      font-size: 14px;
     }
 
     .summary-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       color: var(--text-muted);
     }
 
     .summary-row.total {
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 9px;
+      padding-top: 9px;
       border-top: 1px dashed #CBD5E1;
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--primary-dark);
       margin-bottom: 0;
     }
 
     /* Form Controls */
-    .form-group { margin-bottom: 14px; }
-    .form-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-main); }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; color: var(--text-main); }
     .form-input, .form-textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #CBD5E1;
-      border-radius: 10px;
-      font-size: 14px;
+      padding: 12px 14px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      font-size: 16px;
       font-family: inherit;
       outline: none;
     }
@@ -762,13 +904,13 @@
     .form-input:focus, .form-textarea:focus { border-color: var(--primary); }
 
     .btn-gps-capture {
-      margin-top: 8px;
+      margin-top: 9px;
       background: var(--primary-soft);
       color: var(--primary-dark);
-      border: 1px solid var(--primary-border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -794,13 +936,14 @@
 
     .method-card {
       border: 1.5px solid #CBD5E1;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 13px 12px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-main);
       background: #FFFFFF;
@@ -816,17 +959,17 @@
     .slot-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
     }
 
     .slot-pill {
-      padding: 7px 11px;
+      padding: 9px 13px;
       border-radius: 999px;
-      border: 1px solid #CBD5E1;
+      border: 1.5px solid #CBD5E1;
       background: #FFFFFF;
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-main);
       cursor: pointer;
     }
 
@@ -848,15 +991,16 @@
 
     .btn-submit-wa {
       width: 100%;
-      padding: 13px;
-      border-radius: 12px;
+      min-height: 50px;
+      padding: 14px;
+      border-radius: 14px;
       background: var(--wa-green);
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-size: 16px;
       font-weight: 800;
       border: none;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .btn-submit-wa:hover { background: var(--wa-green-dark); }
@@ -868,7 +1012,7 @@
     /* Tracking Order Timeline */
     .recent-ids-wrap {
       margin-bottom: 14px;
-      padding: 10px 12px;
+      padding: 12px;
       background: #F4F8FB;
       border: 1px solid var(--border-soft);
       border-radius: 12px;
@@ -877,25 +1021,25 @@
     .recent-id-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       background: #FFFFFF;
-      border: 1px solid var(--primary-border);
+      border: 1.5px solid var(--primary-border);
       color: var(--primary-dark);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      margin: 4px 6px 0 0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      margin: 6px 6px 0 0;
       cursor: pointer;
     }
 
     .recent-id-chip:hover { background: var(--primary-soft); }
 
     .track-card {
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
       background: #F8FBFF;
     }
 
@@ -904,13 +1048,13 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .status-badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
@@ -923,13 +1067,13 @@
       display: flex;
       justify-content: space-between;
       position: relative;
-      margin: 14px 0 10px;
+      margin: 16px 0 12px;
     }
 
     .stepper-track::before {
       content: "";
       position: absolute;
-      top: 11px;
+      top: 13px;
       left: 14%;
       right: 14%;
       height: 3px;
@@ -945,17 +1089,17 @@
     }
 
     .step-dot {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: #DCE7F2;
       color: #64748B;
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .step-node.done .step-dot {
@@ -964,7 +1108,7 @@
     }
 
     .step-label {
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
       display: block;
@@ -979,14 +1123,14 @@
       border-radius: 16px;
       border: 1px solid var(--border-soft);
       color: var(--text-muted);
-      font-size: 13.5px;
+      font-size: 14.5px;
     }
 
     /* ================= CUSTOM FLOATING POPUP DIALOG ================= */
     .dialog-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.62);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -1001,9 +1145,9 @@
     .dialog-card {
       background: #FFFFFF;
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       border-radius: 22px;
-      padding: 24px 20px 20px;
+      padding: 24px 20px 22px;
       text-align: center;
       box-shadow: var(--shadow-modal);
       border: 1px solid var(--border-soft);
@@ -1021,14 +1165,14 @@
     }
 
     .dialog-icon {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 28px;
     }
 
     .icon-info { background: var(--primary-soft); color: var(--primary); }
@@ -1037,14 +1181,14 @@
     .icon-success { background: var(--mint-soft); color: var(--wa-green); }
 
     .dialog-title {
-      font-size: 17px;
+      font-size: 18.5px;
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .dialog-message {
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: var(--text-muted);
       line-height: 1.5;
       margin-bottom: 18px;
@@ -1052,9 +1196,9 @@
 
     .dialog-order-box {
       background: var(--primary-soft);
-      border: 1px dashed var(--primary);
+      border: 1.5px dashed var(--primary);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       margin-bottom: 16px;
       display: none;
       align-items: center;
@@ -1064,7 +1208,7 @@
 
     .dialog-order-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--primary-dark);
     }
@@ -1073,9 +1217,9 @@
       background: var(--primary);
       color: #FFFFFF;
       border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1087,9 +1231,10 @@
 
     .dialog-btn {
       flex: 1;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 13.5px;
+      min-height: 46px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       border: none;
       cursor: pointer;
@@ -1098,7 +1243,7 @@
 
     .dialog-btn-cancel {
       background: #EEF3F8;
-      color: var(--text-muted);
+      color: var(--text-main);
     }
 
     .dialog-btn-cancel:hover { background: #E2E8F0; }
@@ -1126,9 +1271,9 @@
       overflow: hidden;
       background: linear-gradient(90deg, #1e4e8c 0%, #2563eb 50%, #1e4e8c 100%);
       color: #ffffff;
-      border-radius: 12px;
-      padding: 9px 0;
-      margin: 4px 0 14px 0;
+      border-radius: 14px;
+      padding: 11px 0;
+      margin: 4px 0 16px 0;
       box-shadow: 0 4px 12px rgba(30, 78, 140, 0.16);
       border: 1px solid #bfdbfe;
     }
@@ -1141,7 +1286,7 @@
       animation-play-state: paused;
     }
     .promo-marquee-item {
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       letter-spacing: 0.2px;
       padding-right: 48px;
@@ -1199,7 +1344,7 @@
           <span id="syncStatusText">Menyinkronkan stok...</span>
         </span>
         <span class="info-pill pill-blue">🕒 Buka 08.00 – 22.00</span>
-        <span class="info-pill pill-gray">🚚 PROMO GRAND OPENING: Gratis Ongkir Tanpa Minimal Belanja!</span>
+        <span class="info-pill pill-gray">🚚 GRATIS ONGKIR Tanpa Minimal Belanja!</span>
       </div>
 
       <div class="search-wrap">
@@ -1208,7 +1353,7 @@
           type="text"
           id="searchInput"
           class="search-box"
-          placeholder="Cari barang di Kelontonginstyle (Minyak, Telur, Rinso, Indomie)..."
+          placeholder="Cari barang (Minyak, Telur, Rinso, Indomie)..."
           oninput="renderCatalog()"
         />
       </div>
@@ -1247,20 +1392,20 @@
               <li><strong>Instagram:</strong> Kelontonginstyle</li>
               <li><strong>Facebook:</strong> Kelontonginstyle</li>
             </ul>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
               <a
                 href="https://www.google.com/maps/search/?api=1&query=Kelontonginstyle+Tegalsari+Ambulu"
                 target="_blank"
                 rel="noopener"
                 class="btn-pill"
-                style="background:var(--primary); color:#FFFFFF; padding:9px 14px;"
+                style="background:var(--primary); color:#FFFFFF; padding:11px 16px;"
               >🗺️ Google Maps</a>
               <a
                 href="https://wa.me/6285601315567?text=Halo%20Kelontonginstyle%2C%20saya%20ingin%20bertanya%20tentang%20produk."
                 target="_blank"
                 rel="noopener"
                 class="btn-pill"
-                style="background:var(--wa-green); color:#FFFFFF; padding:9px 14px;"
+                style="background:var(--wa-green); color:#FFFFFF; padding:11px 16px;"
               >💬 Chat Admin WA</a>
             </div>
           </div>
@@ -1290,7 +1435,7 @@
   <div class="modal-backdrop" id="cartModal" onclick="closeModalOnBackdrop(event, 'cartModal')">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="font-size:17px; font-weight:800; color:var(--primary-dark);">Checkout Pesanan</h3>
+        <h3 style="font-size:18.5px; font-weight:800; color:var(--primary-dark);">Checkout Pesanan</h3>
         <button type="button" class="close-modal" onclick="closeModal('cartModal')">Tutup</button>
       </div>
 
@@ -1298,14 +1443,14 @@
 
       <div class="voucher-box">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:12px; font-weight:800; color:#6B21A8;">🎟️ Kode Promo / Voucher</span>
-          <button type="button" onclick="openPromoModal()" style="background:none; border:none; color:#7E22CE; font-size:11.5px; font-weight:700; text-decoration:underline; cursor:pointer;">Lihat Voucher Aktif</button>
+          <span style="font-size:13.5px; font-weight:800; color:#6B21A8;">🎟️ Kode Promo / Voucher</span>
+          <button type="button" onclick="openPromoModal()" style="background:none; border:none; color:#7E22CE; font-size:13px; font-weight:700; text-decoration:underline; cursor:pointer;">Lihat Voucher Aktif</button>
         </div>
         <div class="voucher-row">
-          <input type="text" id="voucherCodeInput" class="form-input" style="text-transform:uppercase; font-weight:700; padding:8px 10px; font-size:13px;" placeholder="Masukkan kode promo..." />
-          <button type="button" onclick="applyVoucherCode()" style="background:#7E22CE; color:#fff; border:none; border-radius:10px; padding:0 14px; font-weight:800; font-size:12.5px; cursor:pointer;">Pakai</button>
+          <input type="text" id="voucherCodeInput" class="form-input" style="text-transform:uppercase; font-weight:700; padding:10px 12px; font-size:15px;" placeholder="Masukkan kode promo..." />
+          <button type="button" onclick="applyVoucherCode()" style="background:#7E22CE; color:#fff; border:none; border-radius:12px; padding:0 16px; font-weight:800; font-size:14px; cursor:pointer;">Pakai</button>
         </div>
-        <div id="voucherFeedback" style="font-size:11.5px; font-weight:700; margin-top:6px; display:none;"></div>
+        <div id="voucherFeedback" style="font-size:13px; font-weight:700; margin-top:7px; display:none;"></div>
       </div>
 
       <div class="summary-breakdown">
@@ -1364,7 +1509,7 @@
             >
               📍 Ambil Titik Lokasi GPS (Memudahkan Kurir)
             </button>
-            <span id="gpsStatusBadge" style="font-size:11.5px; font-weight:700; color:var(--wa-green-dark); display:none; margin-top:8px;"></span>
+            <span id="gpsStatusBadge" style="font-size:13px; font-weight:700; color:var(--wa-green-dark); display:none; margin-top:8px;"></span>
           </div>
         </div>
 
@@ -1389,16 +1534,16 @@
   <div class="modal-backdrop" id="trackModal" onclick="closeModalOnBackdrop(event, 'trackModal')">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="font-size:17px; font-weight:800; color:var(--primary-dark);">📦 Lacak Status Pesanan</h3>
+        <h3 style="font-size:18.5px; font-weight:800; color:var(--primary-dark);">📦 Lacak Status Pesanan</h3>
         <button type="button" class="close-modal" onclick="closeModal('trackModal')">Tutup</button>
       </div>
 
-      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
-        Masukkan <strong>ID Pesanan</strong> (contoh: <code style="background:#EEF3F8; padding:2px 5px; border-radius:4px;">ord_1796878535</code>) yang tertera pada pesan WhatsApp Anda untuk menjaga privasi data.
+      <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;">
+        Masukkan <strong>ID Pesanan</strong> (contoh: <code style="background:#EEF3F8; padding:2px 6px; border-radius:5px;">ord_1796878535</code>) yang tertera pada pesan WhatsApp Anda.
       </p>
 
       <div id="recentOrderIdsWrap" class="recent-ids-wrap" style="display:none;">
-        <div style="font-size:11px; font-weight:700; color:var(--text-muted);">Riwayat ID Pesanan di Perangkat Ini:</div>
+        <div style="font-size:12.5px; font-weight:700; color:var(--text-muted);">Riwayat ID Pesanan di HP Ini:</div>
         <div id="recentOrderChips"></div>
       </div>
 
@@ -1413,7 +1558,7 @@
         <button
           type="button"
           onclick="searchOrderById()"
-          style="background:var(--primary); color:#fff; border:none; border-radius:10px; padding:0 18px; font-weight:800; cursor:pointer; flex-shrink:0;"
+          style="background:var(--primary); color:#fff; border:none; border-radius:12px; padding:0 20px; font-size:15px; font-weight:800; cursor:pointer; flex-shrink:0;"
         >Lacak</button>
       </div>
 
@@ -1429,7 +1574,7 @@
   <div class="modal-backdrop" id="promoModal" onclick="closeModalOnBackdrop(event, 'promoModal')">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="font-size:17px; font-weight:800; color:#6B21A8;">🎟️ Voucher Belanja Aktif</h3>
+        <h3 style="font-size:18.5px; font-weight:800; color:#6B21A8;">🎟️ Voucher Belanja Aktif</h3>
         <button type="button" class="close-modal" onclick="closeModal('promoModal')">Tutup</button>
       </div>
       <div id="promoListContainer"></div>
@@ -1493,7 +1638,7 @@
 
     function getSoldCount(p) {
       const h = getProductHash(p.id || p.name);
-      const baseSeed = 48 + (h % 238); // Angka dasar konsisten 48 - 285 pcs
+      const baseSeed = 48 + (h % 238);
       const realSold = Number(p.soldCount || p.totalSold || 0);
       return baseSeed + realSold;
     }
@@ -1501,7 +1646,6 @@
     function getPromoPricing(p) {
       const realPrice = Number(p.sellPricePcs || 0);
       const h = getProductHash(p.id || p.name);
-      // Tampilkan harga coret untuk sekitar 55% produk bernilai >= Rp 5.000 agar terlihat natural
       if (realPrice < 5000 || h % 11 > 5) {
         return { hasStrike: false, strikePrice: 0, discountPct: 0 };
       }
@@ -1513,6 +1657,13 @@
       if (strikePrice <= realPrice) strikePrice = realPrice + step;
       const actualPct = Math.max(5, Math.round(((strikePrice - realPrice) / strikePrice) * 100));
       return { hasStrike: true, strikePrice, discountPct: actualPct };
+    }
+
+    function scrollBestSeller(direction) {
+      const track = document.getElementById("bestSellerTrack");
+      if (track) {
+        track.scrollBy({ left: direction * 260, behavior: "smooth" });
+      }
     }
 
     // ==================== CUSTOM FLOATING POPUP ENGINE ====================
@@ -1751,13 +1902,13 @@
             <div class="voucher-card-item">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span class="voucher-badge-code">${v.code}</span>
-                <span style="font-size:11px; font-weight:700; color:#6B21A8;">Sisa kuota: ${rem}</span>
+                <span style="font-size:12.5px; font-weight:700; color:#6B21A8;">Sisa kuota: ${rem}</span>
               </div>
-              <div style="font-size:14px; font-weight:800; color:var(--text-main); margin-top:6px;">${v.title}</div>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+              <div style="font-size:15.5px; font-weight:800; color:var(--text-main); margin-top:6px;">${v.title}</div>
+              <div style="font-size:13.5px; color:var(--text-muted); margin-top:2px;">
                 ${desc}${Number(v.minPurchase) > 0 ? ` • Min. belanja ${formatRupiah(v.minPurchase)}` : ""}
               </div>
-              <button type="button" onclick="pickVoucherFromList('${v.code}')" style="margin-top:10px; width:100%; padding:8px; border-radius:10px; border:1px solid #A855F7; background:#FFFFFF; color:#7E22CE; font-weight:800; font-size:12px; cursor:pointer;">
+              <button type="button" onclick="pickVoucherFromList('${v.code}')" style="margin-top:10px; width:100%; min-height:42px; padding:10px; border-radius:12px; border:1.5px solid #A855F7; background:#FFFFFF; color:#7E22CE; font-weight:800; font-size:14px; cursor:pointer;">
                 Gunakan Kode ${v.code}
               </button>
             </div>
@@ -1879,6 +2030,9 @@
     }
 
     function renderCatalog() {
+      const prevTrack = document.getElementById("bestSellerTrack");
+      const savedScrollLeft = prevTrack ? prevTrack.scrollLeft : 0;
+
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const filtered = allProducts.filter((p) => {
         const matchCat = selectedCategory === "Semua" || p.category === selectedCategory;
@@ -1909,6 +2063,34 @@
         </div>
       `;
 
+      // Best Seller Horizontal Carousel (Hanya tampil saat Semua kategori & tidak sedang mencari, dan hanya produk stok ready)
+      if (selectedCategory === "Semua" && query === "" && readyProducts.length > 0) {
+        const bestSellers = [...readyProducts]
+          .sort((a, b) => getSoldCount(b) - getSoldCount(a))
+          .slice(0, 8);
+
+        html += `
+          <div class="bestseller-section">
+            <div class="bestseller-header">
+              <div class="bestseller-title-wrap">
+                <span class="flame-icon">🔥</span>
+                <div>
+                  <div class="bestseller-title">Produk Terlaris</div>
+                  <span class="bestseller-sub">Geser ke samping → Paling banyak dibeli warga</span>
+                </div>
+              </div>
+              <div class="carousel-nav-btns">
+                <button type="button" class="carousel-arrow-btn" aria-label="Geser kiri" onclick="scrollBestSeller(-1)">‹</button>
+                <button type="button" class="carousel-arrow-btn" aria-label="Geser kanan" onclick="scrollBestSeller(1)">›</button>
+              </div>
+            </div>
+            <div class="bestseller-carousel" id="bestSellerTrack">
+              ${bestSellers.map((p) => buildProductCard(p, true, true)).join("")}
+            </div>
+          </div>
+        `;
+      }
+
       if (readyProducts.length > 0) {
         html += `
           <div class="group-header">
@@ -1916,7 +2098,7 @@
             <span class="group-count">${readyProducts.length} Produk</span>
           </div>
           <div class="product-grid">
-            ${readyProducts.map((p) => buildProductCard(p, true)).join("")}
+            ${readyProducts.map((p) => buildProductCard(p, true, false)).join("")}
           </div>
         `;
       }
@@ -1928,12 +2110,17 @@
             <span class="group-count" style="background:#FEE2E2; color:#B91C1C;">${emptyProducts.length} Produk</span>
           </div>
           <div class="product-grid">
-            ${emptyProducts.map((p) => buildProductCard(p, false)).join("")}
+            ${emptyProducts.map((p) => buildProductCard(p, false, false)).join("")}
           </div>
         `;
       }
 
       container.innerHTML = html;
+
+      const newTrack = document.getElementById("bestSellerTrack");
+      if (newTrack && savedScrollLeft > 0) {
+        newTrack.scrollLeft = savedScrollLeft;
+      }
     }
 
     function handleImgError(imgEl, emoji) {
@@ -1947,7 +2134,7 @@
       }
     }
 
-    function buildProductCard(p, isReady) {
+    function buildProductCard(p, isReady, isBestSeller = false) {
       const qty = cart[p.id] || 0;
       const validImg = getValidImageUrl(p.imageUrl);
       const emoji = getCategoryEmoji(p.category);
@@ -1957,6 +2144,12 @@
       const thumbHtml = validImg
         ? `<img src="${validImg}" alt="${p.name}" loading="lazy" onerror="handleImgError(this, '${emoji}')" />`
         : `<span class="product-emoji">${emoji}</span>`;
+
+      const topLeftBadge = !isReady
+        ? '<span class="badge-habis">Habis</span>'
+        : isBestSeller
+        ? '<span class="badge-bestseller">🔥 Terlaris</span>'
+        : "";
 
       const discountBadge =
         isReady && promoInfo.hasStrike
@@ -1999,7 +2192,7 @@
       return `
         <div class="product-card ${isReady ? "" : "out-of-stock"}">
           <div class="product-thumb">
-            ${!isReady ? '<span class="badge-habis">Habis</span>' : ""}
+            ${topLeftBadge}
             ${discountBadge}
             ${thumbHtml}
             ${cartonBadge}
@@ -2203,7 +2396,7 @@
 
       if (ids.length === 0) {
         container.innerHTML =
-          '<p style="text-align:center; color:var(--text-muted); padding:16px 0; font-size:13px;">Keranjang masih kosong.</p>';
+          '<p style="text-align:center; color:var(--text-muted); padding:16px 0; font-size:14.5px;">Keranjang masih kosong.</p>';
         return;
       }
 
@@ -2217,14 +2410,14 @@
             <div class="cart-item-row">
               <div style="flex:1; min-width:0;">
                 <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${qty}x ${p.name}</div>
-                <div style="color:var(--text-muted); font-size:12px;">@ ${formatRupiah(p.sellPricePcs)}</div>
+                <div style="color:var(--text-muted); font-size:13px;">@ ${formatRupiah(p.sellPricePcs)}</div>
               </div>
-              <div class="qty-stepper" style="width:90px;">
-                <button type="button" class="qty-btn-circle qty-minus" style="width:24px;height:24px;" onclick="updateCart('${p.id}', -1)">−</button>
+              <div class="qty-stepper" style="width:106px; min-height:38px;">
+                <button type="button" class="qty-btn-circle qty-minus" style="width:30px;height:30px;" onclick="updateCart('${p.id}', -1)">−</button>
                 <span class="qty-val">${qty}</span>
-                <button type="button" class="qty-btn-circle qty-plus" style="width:24px;height:24px;" onclick="updateCart('${p.id}', 1)">+</button>
+                <button type="button" class="qty-btn-circle qty-plus" style="width:30px;height:30px;" onclick="updateCart('${p.id}', 1)">+</button>
               </div>
-              <div style="font-weight:800; width:78px; text-align:right; color:var(--primary-dark);">${formatRupiah(subtotal)}</div>
+              <div style="font-weight:800; width:86px; text-align:right; color:var(--primary-dark);">${formatRupiah(subtotal)}</div>
             </div>
           `;
         })
@@ -2500,7 +2693,7 @@
         container.innerHTML = `
           <div class="loading-state" style="padding:24px 14px;">
             ID Pesanan <strong>${rawInput}</strong> tidak ditemukan.<br/>
-            <span style="font-size:12px;">Pastikan penulisan huruf dan angka sesuai dengan bukti pesanan di WhatsApp.</span>
+            <span style="font-size:13px;">Pastikan penulisan huruf dan angka sesuai dengan bukti pesanan di WhatsApp.</span>
           </div>
         `;
         return;
@@ -2550,8 +2743,8 @@
         <div class="track-card">
           <div class="track-header">
             <div>
-              <div style="font-size:11.5px; color:var(--primary); font-weight:800;">${o.id}</div>
-              <div style="font-size:14.5px; font-weight:800; color:var(--text-main);">${o.customerName}</div>
+              <div style="font-size:12.5px; color:var(--primary); font-weight:800;">${o.id}</div>
+              <div style="font-size:16px; font-weight:800; color:var(--text-main);">${o.customerName}</div>
             </div>
             <span class="status-badge ${badgeClass}">${badgeText}</span>
           </div>
@@ -2577,14 +2770,14 @@
               : ""
           }
 
-          <div style="font-size:12px; color:var(--text-main); margin-top:8px; padding-top:8px; border-top:1px solid var(--border-soft);">
+          <div style="font-size:13.5px; color:var(--text-main); margin-top:10px; padding-top:10px; border-top:1px solid var(--border-soft);">
             <div><strong>Jadwal Antar:</strong> ${o.deliveryDate || "-"} • Jam ${o.deliveryTime || "-"} (Rute #${o.routeSeq || 1})</div>
-            <div style="margin-top:3px;">
+            <div style="margin-top:4px;">
               <strong>Alamat:</strong> ${cleanAddress}
               ${mapsUrl ? ` <a href="${mapsUrl}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700; text-decoration:underline; margin-left:4px;">🗺️ Lihat Titik Peta ↗</a>` : ""}
             </div>
-            <div style="margin-top:3px; color:var(--text-muted);"><strong>Barang:</strong> ${itemsSummary}</div>
-            <div style="margin-top:6px; font-size:13.5px; font-weight:800; color:var(--primary-dark);">
+            <div style="margin-top:4px; color:var(--text-muted);"><strong>Barang:</strong> ${itemsSummary}</div>
+            <div style="margin-top:8px; font-size:15px; font-weight:800; color:var(--primary-dark);">
               Total Tagihan: ${formatRupiah(o.totalAmount)}
             </div>
           </div>
