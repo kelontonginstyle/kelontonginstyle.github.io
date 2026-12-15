@@ -153,6 +153,14 @@
 
     .btn-track:hover { background: #DBEAFE; }
 
+    .btn-promo-nav {
+      background: #F3E8FF;
+      color: #6B21A8;
+      border-color: #D8B4FE;
+    }
+
+    .btn-promo-nav:hover { background: #E9D5FF; }
+
     .btn-wa-circle {
       width: 36px;
       height: 36px;
@@ -165,6 +173,40 @@
       text-decoration: none;
       font-size: 17px;
       border: 1px solid #BBF7D0;
+    }
+
+    /* Voucher & Promo UI */
+    .voucher-box {
+      background: #FAF5FF;
+      border: 1px dashed #C084FC;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+
+    .voucher-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .voucher-card-item {
+      border: 1.5px solid #E9D5FF;
+      background: #FAF5FF;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .voucher-badge-code {
+      display: inline-block;
+      background: #7E22CE;
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
     }
 
     /* Info Strip & Search Hero */
@@ -985,6 +1027,9 @@
         </div>
       </a>
       <div class="nav-right">
+        <button type="button" class="btn-pill btn-promo-nav" id="navPromoBtn" onclick="openPromoModal()">
+          🎟️ Promo
+        </button>
         <button type="button" class="btn-pill btn-track" onclick="openTrackModal()">
           📦 Lacak Order
         </button>
@@ -1104,10 +1149,26 @@
 
       <div id="cartItemsContainer"></div>
 
+      <div class="voucher-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:12px; font-weight:800; color:#6B21A8;">🎟️ Kode Promo / Voucher</span>
+          <button type="button" onclick="openPromoModal()" style="background:none; border:none; color:#7E22CE; font-size:11.5px; font-weight:700; text-decoration:underline; cursor:pointer;">Lihat Voucher Aktif</button>
+        </div>
+        <div class="voucher-row">
+          <input type="text" id="voucherCodeInput" class="form-input" style="text-transform:uppercase; font-weight:700; padding:8px 10px; font-size:13px;" placeholder="Masukkan kode promo..." />
+          <button type="button" onclick="applyVoucherCode()" style="background:#7E22CE; color:#fff; border:none; border-radius:10px; padding:0 14px; font-weight:800; font-size:12.5px; cursor:pointer;">Pakai</button>
+        </div>
+        <div id="voucherFeedback" style="font-size:11.5px; font-weight:700; margin-top:6px; display:none;"></div>
+      </div>
+
       <div class="summary-breakdown">
         <div class="summary-row">
           <span>Subtotal Belanja</span>
           <span id="modalSubtotalPrice">Rp 0</span>
+        </div>
+        <div class="summary-row" id="modalDiscountRow" style="display:none; color:#7E22CE; font-weight:700;">
+          <span id="modalDiscountLabel">Diskon Voucher</span>
+          <span id="modalDiscountPrice">-Rp 0</span>
         </div>
         <div class="summary-row">
           <span>Estimasi Ongkir</span>
@@ -1206,6 +1267,17 @@
     </div>
   </div>
 
+  <!-- Modal Daftar Voucher Promo -->
+  <div class="modal-backdrop" id="promoModal" onclick="closeModalOnBackdrop(event, 'promoModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:17px; font-weight:800; color:#6B21A8;">🎟️ Voucher Belanja Aktif</h3>
+        <button type="button" class="close-modal" onclick="closeModal('promoModal')">Tutup</button>
+      </div>
+      <div id="promoListContainer"></div>
+    </div>
+  </div>
+
   <!-- Custom Floating Popup Dialog -->
   <div class="dialog-backdrop" id="customDialogBackdrop" onclick="handleDialogBackdropClick(event)">
     <div class="dialog-card">
@@ -1224,12 +1296,14 @@
 
   <script>
     // URL Web App Google Apps Script Anda
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgf9Kl4yguwxhvuSd8oM4uP-tWC0AG_zmaew-oXOr7iXxzrzhBbad1aWJQAhHPY3xV8Q/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgf9Kl4yguwxhvuSd8oM4uP-tWC0AG_zmaew-oXOr7iXxzrzhBbad1aWJQahHPY3xV8Q/exec";
     const STORE_WA_NUMBER = "6285601315567";
     const FREE_SHIPPING_MIN = 50000;
 
     let allProducts = [];
     let allCodOrders = [];
+    let allVouchers = [];
+    let appliedVoucher = null;
     let selectedCategory = "Semua";
     let cart = JSON.parse(localStorage.getItem("ki_cart") || "{}");
     let deliveryMode = "DELIVERY"; // DELIVERY | PICKUP
@@ -1250,13 +1324,13 @@
 
     // ==================== CUSTOM FLOATING POPUP ENGINE ====================
     function showFloatingDialog({
-      type = "info", // info | warning | danger | success
+      type = "info",
       title = "Informasi",
       message = "",
       orderCode = "",
       confirmText = "Mengerti",
       cancelText = "",
-      confirmStyle = "primary", // primary | danger | wa
+      confirmStyle = "primary",
       dismissible = true,
       onConfirm = null
     }) {
@@ -1371,13 +1445,139 @@
       const clean = String(url || "").trim();
       if (!clean) return "";
       if (clean.startsWith("http://") || clean.startsWith("https://")) {
-        const driveMatch = clean.match(/\/d\/([a-zA-Z0-9_-]+)/);
-        if (clean.includes("drive.google.com") && driveMatch && driveMatch[1]) {
+        const driveMatch = clean.match(/\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if ((clean.includes("drive.google.com") || clean.includes("docs.google.com")) && driveMatch && driveMatch[1]) {
           return "https://lh3.googleusercontent.com/d/" + driveMatch[1] + "=w600";
         }
         return clean;
       }
       return "";
+    }
+
+    function getTodayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function evaluateVoucher(voucher, rawSubtotal) {
+      if (!voucher) return { valid: false, discount: 0, reason: "" };
+      const today = getTodayDateStr();
+      if (voucher.isActive === false || String(voucher.isActive).toUpperCase() === "FALSE") {
+        return { valid: false, discount: 0, reason: "Voucher sudah dinonaktifkan." };
+      }
+      if ((voucher.startDate && today < voucher.startDate) || (voucher.endDate && today > voucher.endDate)) {
+        return { valid: false, discount: 0, reason: "Voucher di luar masa berlaku." };
+      }
+      const remQuota = (Number(voucher.quota) || 0) - (Number(voucher.usedCount) || 0);
+      if (remQuota <= 0) {
+        return { valid: false, discount: 0, reason: "Kuota voucher sudah habis." };
+      }
+
+      let eligibleSubtotal = rawSubtotal;
+      if (voucher.targetScope === "PRODUCT" && voucher.targetProductId) {
+        const qtyTarget = cart[voucher.targetProductId] || 0;
+        const targetProd = allProducts.find((p) => String(p.id) === String(voucher.targetProductId));
+        if (qtyTarget <= 0 || !targetProd) {
+          return { valid: false, discount: 0, reason: `Khusus pembelian ${voucher.targetProductName || "produk tertentu"}.` };
+        }
+        eligibleSubtotal = qtyTarget * Number(targetProd.sellPricePcs || 0);
+      }
+
+      const minPurchase = Number(voucher.minPurchase) || 0;
+      if (eligibleSubtotal < minPurchase) {
+        return { valid: false, discount: 0, reason: `Minimal belanja ${formatRupiah(minPurchase)}.` };
+      }
+
+      let discount = 0;
+      const val = Number(voucher.discountValue) || 0;
+      if (voucher.discountType === "PERCENT") {
+        discount = Math.round((eligibleSubtotal * val) / 100);
+        const maxD = Number(voucher.maxDiscount) || 0;
+        if (maxD > 0 && discount > maxD) discount = maxD;
+      } else {
+        discount = Math.min(eligibleSubtotal, val);
+      }
+      return { valid: true, discount: Math.max(0, discount), reason: "Voucher aktif!" };
+    }
+
+    function openPromoModal() {
+      const container = document.getElementById("promoListContainer");
+      if (allVouchers.length === 0) {
+        container.innerHTML = '<div class="loading-state" style="padding:24px;">Belum ada voucher promo aktif saat ini.</div>';
+      } else {
+        container.innerHTML = allVouchers.map((v) => {
+          const rem = Math.max(0, (Number(v.quota) || 0) - (Number(v.usedCount) || 0));
+          const desc = v.discountType === "PERCENT"
+            ? `Diskon ${v.discountValue}%${Number(v.maxDiscount) > 0 ? ` (maks. ${formatRupiah(v.maxDiscount)})` : ""}`
+            : `Potongan ${formatRupiah(v.discountValue)}`;
+          return `
+            <div class="voucher-card-item">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="voucher-badge-code">${v.code}</span>
+                <span style="font-size:11px; font-weight:700; color:#6B21A8;">Sisa kuota: ${rem}</span>
+              </div>
+              <div style="font-size:14px; font-weight:800; color:var(--text-main); margin-top:6px;">${v.title}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+                ${desc}${Number(v.minPurchase) > 0 ? ` • Min. belanja ${formatRupiah(v.minPurchase)}` : ""}
+              </div>
+              <button type="button" onclick="pickVoucherFromList('${v.code}')" style="margin-top:10px; width:100%; padding:8px; border-radius:10px; border:1px solid #A855F7; background:#FFFFFF; color:#7E22CE; font-weight:800; font-size:12px; cursor:pointer;">
+                Gunakan Kode ${v.code}
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+      document.getElementById("promoModal").classList.add("open");
+    }
+
+    function pickVoucherFromList(code) {
+      closeModal("promoModal");
+      document.getElementById("voucherCodeInput").value = code;
+      if (Object.keys(cart).length > 0 && !document.getElementById("cartModal").classList.contains("open")) {
+        openCartModal();
+      }
+      applyVoucherCode();
+    }
+
+    function applyVoucherCode() {
+      const code = document.getElementById("voucherCodeInput").value.trim().toUpperCase();
+      const fbEl = document.getElementById("voucherFeedback");
+      fbEl.style.display = "block";
+
+      if (!code) {
+        appliedVoucher = null;
+        fbEl.style.color = "var(--text-muted)";
+        fbEl.textContent = "Kode promo dilepas.";
+        updateCartSummary();
+        return;
+      }
+
+      const found = allVouchers.find((v) => String(v.code).toUpperCase() === code);
+      if (!found) {
+        appliedVoucher = null;
+        fbEl.style.color = "var(--danger)";
+        fbEl.textContent = "✕ Kode promo tidak ditemukan atau sudah berakhir.";
+        updateCartSummary();
+        return;
+      }
+
+      let rawSubtotal = 0;
+      Object.keys(cart).forEach((id) => {
+        const p = allProducts.find((item) => item.id === id);
+        if (p) rawSubtotal += cart[id] * Number(p.sellPricePcs || 0);
+      });
+
+      const res = evaluateVoucher(found, rawSubtotal);
+      if (!res.valid) {
+        appliedVoucher = null;
+        fbEl.style.color = "var(--danger)";
+        fbEl.textContent = "✕ " + res.reason;
+      } else {
+        appliedVoucher = found;
+        fbEl.style.color = "var(--wa-green)";
+        fbEl.textContent = `✓ Kode ${found.code} diterapkan! Hemat ${formatRupiah(res.discount)}`;
+      }
+      updateCartSummary();
     }
 
     async function fetchCatalog() {
@@ -1388,6 +1588,18 @@
         if (data.status === "success" && Array.isArray(data.products)) {
           allProducts = data.products;
           allCodOrders = Array.isArray(data.codOrders) ? data.codOrders : [];
+          const today = getTodayDateStr();
+          const rawVouchers = Array.isArray(data.vouchers) ? data.vouchers : [];
+          allVouchers = rawVouchers.filter((v) => {
+            const active = v.isActive !== false && String(v.isActive).toUpperCase() !== "FALSE";
+            const rem = (Number(v.quota) || 0) - (Number(v.usedCount) || 0);
+            const dateOk = (!v.startDate || today >= v.startDate) && (!v.endDate || today <= v.endDate);
+            return active && rem > 0 && dateOk;
+          });
+          const navPromoBtn = document.getElementById("navPromoBtn");
+          if (navPromoBtn) {
+            navPromoBtn.textContent = allVouchers.length > 0 ? `🎟️ ${allVouchers.length} Promo` : "🎟️ Promo";
+          }
           const now = new Date();
           const hh = String(now.getHours()).padStart(2, "0");
           const mm = String(now.getMinutes()).padStart(2, "0");
@@ -1575,6 +1787,7 @@
         confirmStyle: "danger",
         onConfirm: () => {
           cart = {};
+          appliedVoucher = null;
           saveCart();
           renderCatalog();
           updateCartSummary();
@@ -1594,10 +1807,27 @@
         }
       });
 
+      let discountAmount = 0;
+      const discRow = document.getElementById("modalDiscountRow");
+      if (appliedVoucher) {
+        const evalRes = evaluateVoucher(appliedVoucher, totalPrice);
+        if (evalRes.valid) {
+          discountAmount = evalRes.discount;
+          discRow.style.display = "flex";
+          document.getElementById("modalDiscountLabel").textContent = `Diskon (${appliedVoucher.code})`;
+          document.getElementById("modalDiscountPrice").textContent = "-" + formatRupiah(discountAmount);
+        } else {
+          discRow.style.display = "none";
+        }
+      } else if (discRow) {
+        discRow.style.display = "none";
+      }
+
+      const finalPay = Math.max(0, totalPrice - discountAmount);
       document.getElementById("floatCartItems").textContent = totalQty + " barang di keranjang";
-      document.getElementById("floatCartTotal").textContent = formatRupiah(totalPrice);
+      document.getElementById("floatCartTotal").textContent = formatRupiah(finalPay);
       document.getElementById("modalSubtotalPrice").textContent = formatRupiah(totalPrice);
-      document.getElementById("modalTotalPrice").textContent = formatRupiah(totalPrice);
+      document.getElementById("modalTotalPrice").textContent = formatRupiah(finalPay);
 
       const freeShipEl = document.getElementById("freeShipBanner");
       const modalShipEl = document.getElementById("modalShippingLabel");
@@ -1801,6 +2031,17 @@
         }
       });
 
+      let voucherDiscount = 0;
+      let usedVoucherCode = "";
+      if (appliedVoucher) {
+        const vCheck = evaluateVoucher(appliedVoucher, grandTotal);
+        if (vCheck.valid) {
+          voucherDiscount = vCheck.discount;
+          usedVoucherCode = appliedVoucher.code;
+        }
+      }
+      const netGrandTotal = Math.max(0, grandTotal - voucherDiscount);
+
       const orderId = "ord_" + Date.now();
       const dt = getDeliveryDateAndTime();
       const finalAddress =
@@ -1819,8 +2060,11 @@
           deliveryTime: dt.time,
           routeSeq: allCodOrders.length + 1,
           shippingFee: 0,
-          totalAmount: grandTotal,
-          status: "PENDING",
+          voucherCode: usedVoucherCode,
+          discountAmount: voucherDiscount,
+          totalAmount: netGrandTotal,
+          status: "WEB_NEW",
+          source: "WEB",
           items: orderItemsJson,
           createdAt: new Date().toISOString().slice(0, 10)
         }
@@ -1857,13 +2101,22 @@
       message += `----------------------------------\n`;
       message += `*Rincian Belanja:*\n${waLines.join("\n")}\n`;
       message += `----------------------------------\n`;
-      message += `*TOTAL ESTIMASI: ${formatRupiah(grandTotal)}*\n`;
+      if (voucherDiscount > 0) {
+        message += `Subtotal: ${formatRupiah(grandTotal)}\n`;
+        message += `Voucher (${usedVoucherCode}): -${formatRupiah(voucherDiscount)}\n`;
+      }
+      message += `*TOTAL ESTIMASI: ${formatRupiah(netGrandTotal)}*\n`;
       message += `_Lacak status pesanan di web Kelontonginstyle menggunakan ID Pesanan di atas._\n\n`;
       message += `Mohon segera diproses ya kak. Terima kasih!`;
 
       const waUrl = `https://wa.me/${STORE_WA_NUMBER}?text=${encodeURIComponent(message)}`;
 
       cart = {};
+      appliedVoucher = null;
+      const vInput = document.getElementById("voucherCodeInput");
+      if (vInput) vInput.value = "";
+      const vFb = document.getElementById("voucherFeedback");
+      if (vFb) vFb.style.display = "none";
       saveCart();
       renderCatalog();
       updateCartSummary();
@@ -1967,7 +2220,7 @@
     function buildTrackingCard(o) {
       const status = String(o.status || "PENDING").toUpperCase();
       let badgeClass = "st-pending";
-      let badgeText = "⏳ Menunggu Konfirmasi";
+      let badgeText = status === "WEB_NEW" ? "🔔 Pesanan Baru (Menunggu Konfirmasi)" : "⏳ Dijadwalkan Antar";
       let stepLevel = 1;
 
       if (status === "DELIVERED" || status === "SELESAI") {
