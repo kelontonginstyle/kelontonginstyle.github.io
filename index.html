@@ -1052,10 +1052,10 @@
         box-shadow: 0 4px 12px rgba(30, 78, 140, 0.16);
         border: 1px solid #bfdbfe;
       }
-      .promo-marquee-track {
+            .promo-marquee-track {
         display: flex;
         width: max-content;
-        animation: marqueeLeftToRight 22s linear infinite;
+        animation: marqueeRightToLeft 22s linear infinite;
       }
       .promo-marquee-wrap:hover .promo-marquee-track {
         animation-play-state: paused;
@@ -1067,14 +1067,15 @@
         padding-right: 48px;
         white-space: nowrap;
       }
-      @keyframes marqueeLeftToRight {
+      @keyframes marqueeRightToLeft {
         0% {
-          transform: translateX(-50%);
-        }
-        100% {
           transform: translateX(0%);
         }
+        100% {
+          transform: translateX(-50%);
+        }
       }
+
     </style>
 
 </head>
