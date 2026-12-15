@@ -1580,16 +1580,23 @@
       updateCartSummary();
     }
 
-    async function fetchCatalog() {
+        async function fetchCatalog() {
       const statusEl = document.getElementById("syncStatusText");
       try {
-        const res = await fetch(APPS_SCRIPT_URL);
-        const data = await res.json();
-        if (data.status === "success" && Array.isArray(data.products)) {
-          allProducts = data.products;
-          allCodOrders = Array.isArray(data.codOrders) ? data.codOrders : [];
+        const separator = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${APPS_SCRIPT_URL}${separator}action=GET_ALL&t=${Date.now()}`, {
+          method: "GET",
+          redirect: "follow"
+        });
+        const rawJson = await res.json();
+        const statusOk = String(rawJson.status || "").toUpperCase() === "SUCCESS";
+        const payload = rawJson.data && typeof rawJson.data === "object" ? rawJson.data : rawJson;
+
+        if (statusOk && Array.isArray(payload.products)) {
+          allProducts = payload.products;
+          allCodOrders = Array.isArray(payload.codOrders) ? payload.codOrders : [];
           const today = getTodayDateStr();
-          const rawVouchers = Array.isArray(data.vouchers) ? data.vouchers : [];
+          const rawVouchers = Array.isArray(payload.vouchers) ? payload.vouchers : [];
           allVouchers = rawVouchers.filter((v) => {
             const active = v.isActive !== false && String(v.isActive).toUpperCase() !== "FALSE";
             const rem = (Number(v.quota) || 0) - (Number(v.usedCount) || 0);
@@ -1611,6 +1618,7 @@
           statusEl.textContent = "Gagal memuat katalog";
         }
       } catch (err) {
+        console.error("Fetch catalog error:", err);
         statusEl.textContent = "Koneksi terganggu";
         document.getElementById("catalogContainer").innerHTML =
           '<div class="loading-state">Gagal terhubung ke server stok. Periksa koneksi internet Anda lalu muat ulang halaman.</div>';
