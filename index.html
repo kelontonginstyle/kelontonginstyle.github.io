@@ -683,6 +683,30 @@
 
     .form-input:focus, .form-textarea:focus { border-color: var(--primary); }
 
+    .btn-gps-capture {
+      margin-top: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+
+    .btn-gps-capture:hover { background: #DBEAFE; }
+    .btn-gps-capture.locked {
+      background: var(--mint-soft);
+      color: var(--wa-green-dark);
+      border-color: #A7F3D0;
+    }
+    .btn-gps-capture:disabled { opacity: 0.7; cursor: wait; }
+
     /* Radio Cards (Metode Pengambilan) */
     .method-grid {
       display: grid;
@@ -728,7 +752,7 @@
       cursor: pointer;
     }
 
-        .slot-pill.active {
+    .slot-pill.active {
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary-dark);
@@ -743,7 +767,6 @@
       cursor: not-allowed;
       opacity: 0.7;
     }
-
 
     .btn-submit-wa {
       width: 100%;
@@ -1097,7 +1120,7 @@
             <ul class="info-list">
               <li><strong>Toko:</strong> Kelontonginstyle</li>
               <li><strong>Alamat:</strong> Dusun Tutul RT 002 / RW 022, Desa Tegalsari, Ambulu</li>
-              <li><strong>Patokan:</strong> Pertigaan barat RS Husada ke utara 2 perempatan, lalu ke barat — ruko utara jalan nomor 3 dari perempatan</li>
+              <li><strong>Patokan:</strong> Pertigaan barat RS Husada ke utara 2 perempatan, lalu ke barat — rumah utara jalan nomor 3 dari perempatan</li>
               <li><strong>Jam Buka:</strong> Setiap Hari, 08.00 – 22.00 WIB</li>
               <li><strong>WhatsApp Resmi:</strong> 0856-0131-5567</li>
             </ul>
@@ -1218,6 +1241,17 @@
         <div class="form-group">
           <label class="form-label">Alamat Pengantaran *</label>
           <textarea id="custAddress" class="form-textarea" rows="2" placeholder="Jalan, Dusun, RT/RW, patokan rumah..."></textarea>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button
+              type="button"
+              id="btnGetLocation"
+              class="btn-gps-capture"
+              onclick="captureCustomerLocation()"
+            >
+              📍 Ambil Titik Lokasi GPS (Memudahkan Kurir)
+            </button>
+            <span id="gpsStatusBadge" style="font-size:11.5px; font-weight:700; color:var(--wa-green-dark); display:none; margin-top:8px;"></span>
+          </div>
         </div>
 
         <div class="form-group">
@@ -1307,7 +1341,6 @@
   <script>
     // URL Web App Google Apps Script Anda
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgf9Kl4yguwxhvuSd8oM4uP-tWC0AG_zmaew-oXOr7iXxzrzhBbad1aWJQAhHPY3xV8Q/exec";
-
     const STORE_WA_NUMBER = "6285601315567";
     const FREE_SHIPPING_MIN = 50000;
 
@@ -1321,6 +1354,7 @@
     let selectedSlot = "09:00 (Hari ini)";
     let dialogDismissible = true;
     let currentCopiedId = "";
+    let customerMapsUrl = "";
 
     const TIME_SLOTS = [
       "09:00 (Hari ini)",
@@ -1422,6 +1456,50 @@
       navigator.clipboard.writeText(currentCopiedId).then(() => {
         document.getElementById("btnCopyOrderCode").textContent = "Tersalin ✓";
       });
+    }
+
+    // ==================== GPS COORDINATE CAPTURE ====================
+    function captureCustomerLocation() {
+      const btn = document.getElementById("btnGetLocation");
+      const badge = document.getElementById("gpsStatusBadge");
+
+      if (!navigator.geolocation) {
+        showFloatingDialog({
+          type: "warning",
+          title: "GPS Tidak Didukung",
+          message: "Browser Anda tidak mendukung fitur titik lokasi otomatis. Silakan tulis patokan alamat dengan lengkap.",
+          confirmText: "Mengerti"
+        });
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Mengunci titik GPS...";
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          customerMapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          btn.disabled = false;
+          btn.classList.add("locked");
+          btn.textContent = "✅ Titik GPS Terkunci (Perbarui)";
+          badge.style.display = "inline-block";
+          badge.innerHTML = `<a href="${customerMapsUrl}" target="_blank" rel="noopener" style="color:var(--wa-green-dark); text-decoration:underline;">Cek Titik Peta ↗</a>`;
+        },
+        () => {
+          btn.disabled = false;
+          btn.classList.remove("locked");
+          btn.textContent = "📍 Ambil Titik Lokasi GPS (Memudahkan Kurir)";
+          showFloatingDialog({
+            type: "warning",
+            title: "Izin Lokasi Belum Aktif",
+            message: "Pastikan GPS/Lokasi HP aktif dan izinkan akses lokasi di browser, atau cukup tulis patokan rumah pada kolom alamat.",
+            confirmText: "Oke"
+          });
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
     }
 
     // ==================== HELPER FUNCTIONS ====================
@@ -1591,7 +1669,7 @@
       updateCartSummary();
     }
 
-            async function fetchCatalog() {
+    async function fetchCatalog() {
       const statusEl = document.getElementById("syncStatusText");
       try {
         const res = await fetch(APPS_SCRIPT_URL);
@@ -1879,19 +1957,17 @@
       localStorage.setItem("ki_order_ids", JSON.stringify(list));
     }
 
-        function isSlotDisabled(slot) {
+    function isSlotDisabled(slot) {
       if (!slot.includes("Hari ini")) return false;
       const [hh, mm] = slot.slice(0, 5).split(":").map(Number);
       const now = new Date();
       const currentMinutes = now.getHours() * 60 + now.getMinutes();
       const slotMinutes = hh * 60 + mm;
-      // Nonaktifkan jika waktu sekarang sudah masuk 30 menit sebelum jam pengantaran
       return currentMinutes >= slotMinutes - 30;
     }
 
     function renderTimeSlots() {
       const grid = document.getElementById("slotGrid");
-      // Jika slot yang terpilih ternyata sudah nonaktif, otomatis pindah ke slot aktif pertama
       if (isSlotDisabled(selectedSlot)) {
         const firstAvailable = TIME_SLOTS.find((s) => !isSlotDisabled(s));
         if (firstAvailable) selectedSlot = firstAvailable;
@@ -1914,7 +1990,6 @@
       selectedSlot = slot;
       renderTimeSlots();
     }
-
 
     function selectDeliveryMethod(mode) {
       deliveryMode = mode;
@@ -2076,10 +2151,11 @@
 
       const orderId = "ord_" + Date.now();
       const dt = getDeliveryDateAndTime();
+      const mapsSuffix = deliveryMode === "DELIVERY" && customerMapsUrl ? ` | Maps: ${customerMapsUrl}` : "";
       const finalAddress =
         deliveryMode === "PICKUP"
           ? "[AMBIL SENDIRI DI TOKO]" + (note ? " - " + note : "")
-          : address + (note ? ` (Catatan: ${note})` : "");
+          : address + (note ? ` (Catatan: ${note})` : "") + mapsSuffix;
 
       const codPayload = {
         action: "ADD_COD_ORDER",
@@ -2128,6 +2204,9 @@
       message += `*Layanan:* ${methodLabel}\n`;
       if (deliveryMode === "DELIVERY") {
         message += `*Alamat:* ${address}\n`;
+        if (customerMapsUrl) {
+          message += `*Titik Maps:* ${customerMapsUrl}\n`;
+        }
       }
       if (note) message += `*Catatan:* ${note}\n`;
       message += `----------------------------------\n`;
