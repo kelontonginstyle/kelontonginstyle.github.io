@@ -8,12 +8,12 @@
   <link rel="apple-touch-icon" href="logo-shaluna.png" />
   <meta
     name="description"
-    content="Kelontonginstyle Tegalsari, Ambulu. Katalog sembako dan kebutuhan harian live dari stok toko, pesan via WhatsApp, GRATIS ONGKIR tanpa minimal pembelian & lacak status pengiriman."
+    content="Kelontonginstyle Tegalsari, Ambulu. Katalog sembako dan kebutuhan harian live dari stok toko, pesan via WhatsApp, GRATIS ONGKIR tanpa minimal pembelian & tracking status pengiriman."
   />
   <meta property="og:title" content="Kelontonginstyle — Belanja Harian Lengkap, Harga Bersahabat" />
   <meta
     property="og:description"
-    content="Pesan sembako & kebutuhan harian langsung dari katalog live Kelontonginstyle Tegalsari, Ambulu. Buka 08.00–22.00, siap antar radius 10 km."
+    content="Pesan sembako & kebutuhan harian langsung dari katalog live Kelontonginstyle Tegalsari, Ambulu. Buka 08.00–22.00, siap antar."
   />
   <style>
     :root {
@@ -190,7 +190,6 @@
       flex-shrink: 0;
     }
 
-    /* Mobile Header Layout (<= 600px) */
     @media (max-width: 600px) {
       .nav-inner {
         flex-wrap: wrap;
@@ -454,16 +453,16 @@
     }
 
     .bestseller-carousel .product-card {
-      flex: 0 0 166px;
-      width: 166px;
+      flex: 0 0 172px;
+      width: 172px;
       scroll-snap-align: start;
       border-color: #FED7AA;
     }
 
     @media (min-width: 640px) {
       .bestseller-carousel .product-card {
-        flex: 0 0 198px;
-        width: 198px;
+        flex: 0 0 202px;
+        width: 202px;
       }
     }
 
@@ -509,7 +508,7 @@
 
     @media (min-width: 640px) {
       .product-grid {
-        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
         gap: 14px;
       }
     }
@@ -619,6 +618,79 @@
       min-height: 40px;
     }
 
+    /* Unit Switcher (Ecer vs Karton) */
+    .unit-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #EEF3F8;
+      padding: 3px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .unit-tab-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .unit-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+    }
+
+    .unit-tab-btn.active.carton-mode {
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+
+    .unit-dot-count {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .unit-tab-btn.carton-mode .unit-dot-count {
+      background: #D97706;
+    }
+
+    .cart-unit-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .pill-unit-pcs {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .pill-unit-carton {
+      background: var(--warning-soft);
+      color: var(--warning-text);
+    }
+
     .price-block {
       margin-bottom: 5px;
     }
@@ -637,6 +709,10 @@
       font-weight: 800;
       color: var(--primary-dark);
       line-height: 1.2;
+    }
+
+    .product-price.carton-price {
+      color: #B45309;
     }
 
     .product-meta-row {
@@ -660,11 +736,11 @@
     .btn-add {
       width: 100%;
       min-height: 42px;
-      padding: 10px 12px;
+      padding: 10px 10px;
       border-radius: 12px;
       background: var(--primary);
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       border: none;
       cursor: pointer;
@@ -672,6 +748,14 @@
     }
 
     .btn-add:hover { background: var(--primary-dark); }
+
+    .btn-add.btn-add-carton {
+      background: #D97706;
+    }
+
+    .btn-add.btn-add-carton:hover {
+      background: #B45309;
+    }
 
     .btn-disabled {
       width: 100%;
@@ -697,6 +781,11 @@
       min-height: 42px;
     }
 
+    .qty-stepper.carton-stepper {
+      border-color: #FCD34D;
+      background: #FFFBEB;
+    }
+
     .qty-btn-circle {
       width: 34px;
       height: 34px;
@@ -712,7 +801,9 @@
 
     .qty-minus { background: #E2E8F0; color: #1E293B; }
     .qty-plus { background: var(--primary); color: #FFFFFF; }
-    .qty-val { font-size: 15.5px; font-weight: 800; color: var(--primary-dark); }
+    .carton-stepper .qty-plus { background: #D97706; }
+    .qty-val { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
+    .carton-stepper .qty-val { color: #B45309; }
 
     /* Info Toko Footer */
     .info-section { padding: 10px 0 34px; }
@@ -1598,18 +1689,40 @@
   </div>
 
   <script>
-    // URL Web App Google Apps Script Anda
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgf9Kl4yguwxhvuSd8oM4uP-tWC0AG_zmaew-oXOr7iXxzrzhBbad1aWJQAhHPY3xV8Q/exec";
     const STORE_WA_NUMBER = "6285601315567";
     const FREE_SHIPPING_MIN = 0;
+    const CATALOG_CACHE_KEY = "ki_catalog_cache_v1";
 
     let allProducts = [];
-    let allCodOrders = [];
     let allVouchers = [];
     let appliedVoucher = null;
     let selectedCategory = "Semua";
-    let cart = JSON.parse(localStorage.getItem("ki_cart") || "{}");
-    let deliveryMode = "DELIVERY"; // DELIVERY | PICKUP
+    let selectedUnitByProduct = {}; // productId -> "PCS" | "CARTON"
+    let isFetchingCatalog = false;
+    let isSubmittingOrder = false;
+
+    function loadInitialCart() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("ki_cart") || "{}");
+        const migrated = {};
+        Object.keys(raw).forEach((k) => {
+          const val = Number(raw[k]) || 0;
+          if (val <= 0) return;
+          if (k.includes("::")) {
+            migrated[k] = val;
+          } else {
+            migrated[k + "::PCS"] = val;
+          }
+        });
+        return migrated;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    let cart = loadInitialCart();
+    let deliveryMode = "DELIVERY";
     let selectedSlot = "09:00 (Hari ini)";
     let dialogDismissible = true;
     let currentCopiedId = "";
@@ -1625,6 +1738,40 @@
       "12:00 (Besok)",
       "15:00 (Besok)"
     ];
+
+    // ==================== HELPER SATUAN ECER & KARTON ====================
+    function makeCartKey(productId, unit) {
+      return `${productId}::${unit === "CARTON" ? "CARTON" : "PCS"}`;
+    }
+
+    function parseCartKey(key) {
+      if (key.includes("::")) {
+        const [productId, unit] = key.split("::");
+        return { productId, unit: unit === "CARTON" ? "CARTON" : "PCS" };
+      }
+      return { productId: key, unit: "PCS" };
+    }
+
+    function hasCartonOption(p) {
+      return Number(p.pcsPerCarton) > 1 && Number(p.sellPriceCarton) > 0;
+    }
+
+    function getSelectedUnit(p) {
+      if (!hasCartonOption(p)) return "PCS";
+      return selectedUnitByProduct[p.id] === "CARTON" ? "CARTON" : "PCS";
+    }
+
+    function switchProductUnit(productId, unit) {
+      selectedUnitByProduct[productId] = unit === "CARTON" ? "CARTON" : "PCS";
+      renderCatalog();
+    }
+
+    function getUnitPrice(p, unit) {
+      if (unit === "CARTON" && hasCartonOption(p)) {
+        return Number(p.sellPriceCarton || 0);
+      }
+      return Number(p.sellPricePcs || 0);
+    }
 
     // ==================== SOCIAL PROOF & HARGA CORET HELPERS ====================
     function getProductHash(str) {
@@ -1643,8 +1790,8 @@
       return baseSeed + realSold;
     }
 
-    function getPromoPricing(p) {
-      const realPrice = Number(p.sellPricePcs || 0);
+    function getPromoPricing(p, unit = "PCS") {
+      const realPrice = getUnitPrice(p, unit);
       const h = getProductHash(p.id || p.name);
       if (realPrice < 5000 || h % 11 > 5) {
         return { hasStrike: false, strikePrice: 0, discountPct: 0 };
@@ -1847,6 +1994,18 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
+    function computeCartSubtotal() {
+      let subtotal = 0;
+      Object.keys(cart).forEach((key) => {
+        const { productId, unit } = parseCartKey(key);
+        const p = allProducts.find((item) => String(item.id) === String(productId));
+        if (p) {
+          subtotal += Number(cart[key] || 0) * getUnitPrice(p, unit);
+        }
+      });
+      return subtotal;
+    }
+
     function evaluateVoucher(voucher, rawSubtotal) {
       if (!voucher) return { valid: false, discount: 0, reason: "" };
       const today = getTodayDateStr();
@@ -1863,12 +2022,15 @@
 
       let eligibleSubtotal = rawSubtotal;
       if (voucher.targetScope === "PRODUCT" && voucher.targetProductId) {
-        const qtyTarget = cart[voucher.targetProductId] || 0;
         const targetProd = allProducts.find((p) => String(p.id) === String(voucher.targetProductId));
-        if (qtyTarget <= 0 || !targetProd) {
+        const qtyPcs = Number(cart[makeCartKey(voucher.targetProductId, "PCS")] || 0);
+        const qtyCarton = Number(cart[makeCartKey(voucher.targetProductId, "CARTON")] || 0);
+        if ((qtyPcs <= 0 && qtyCarton <= 0) || !targetProd) {
           return { valid: false, discount: 0, reason: `Khusus pembelian ${voucher.targetProductName || "produk tertentu"}.` };
         }
-        eligibleSubtotal = qtyTarget * Number(targetProd.sellPricePcs || 0);
+        eligibleSubtotal =
+          qtyPcs * getUnitPrice(targetProd, "PCS") +
+          qtyCarton * getUnitPrice(targetProd, "CARTON");
       }
 
       const minPurchase = Number(voucher.minPurchase) || 0;
@@ -1949,12 +2111,7 @@
         return;
       }
 
-      let rawSubtotal = 0;
-      Object.keys(cart).forEach((id) => {
-        const p = allProducts.find((item) => item.id === id);
-        if (p) rawSubtotal += cart[id] * Number(p.sellPricePcs || 0);
-      });
-
+      const rawSubtotal = computeCartSubtotal();
       const res = evaluateVoucher(found, rawSubtotal);
       if (!res.valid) {
         appliedVoucher = null;
@@ -1968,42 +2125,115 @@
       updateCartSummary();
     }
 
-    async function fetchCatalog() {
+    // ==================== CACHE LOKAL + SINKRONISASI HEMAT KUOTA ====================
+    function applyCatalogData(products, rawVouchers, labelTime) {
+      allProducts = Array.isArray(products) ? products : [];
+      const today = getTodayDateStr();
+      allVouchers = (Array.isArray(rawVouchers) ? rawVouchers : []).filter((v) => {
+        const active = v.isActive !== false && String(v.isActive).toUpperCase() !== "FALSE";
+        const rem = (Number(v.quota) || 0) - (Number(v.usedCount) || 0);
+        const dateOk = (!v.startDate || today >= v.startDate) && (!v.endDate || today <= v.endDate);
+        return active && rem > 0 && dateOk;
+      });
+
+      const navPromoBtn = document.getElementById("navPromoBtn");
+      if (navPromoBtn) {
+        navPromoBtn.textContent = allVouchers.length > 0 ? `🎟️ ${allVouchers.length} Promo` : "🎟️ Promo";
+      }
+
+      const statusEl = document.getElementById("syncStatusText");
+      if (statusEl && labelTime) {
+        statusEl.textContent = labelTime;
+      }
+
+      // Sesuaikan otomatis keranjang jika ada stok di server yang berkurang
+      reconcileCartWithLiveStock();
+      renderCategoryChips();
+      renderCatalog();
+      updateCartSummary();
+    }
+
+    function reconcileCartWithLiveStock() {
+      let changed = false;
+      allProducts.forEach((p) => {
+        const maxStockPcs = Math.max(0, Number(p.stockPcs) || 0);
+        const perCarton = Math.max(1, Number(p.pcsPerCarton) || 1);
+        const keyCarton = makeCartKey(p.id, "CARTON");
+        const keyPcs = makeCartKey(p.id, "PCS");
+
+        let qtyCarton = Number(cart[keyCarton] || 0);
+        let qtyPcs = Number(cart[keyPcs] || 0);
+
+        if (qtyCarton * perCarton > maxStockPcs) {
+          qtyCarton = Math.floor(maxStockPcs / perCarton);
+          if (qtyCarton > 0) cart[keyCarton] = qtyCarton;
+          else delete cart[keyCarton];
+          changed = true;
+        }
+
+        const remainingPcsForEcer = Math.max(0, maxStockPcs - qtyCarton * perCarton);
+        if (qtyPcs > remainingPcsForEcer) {
+          if (remainingPcsForEcer > 0) cart[keyPcs] = remainingPcsForEcer;
+          else delete cart[keyPcs];
+          changed = true;
+        }
+      });
+      if (changed) saveCart();
+    }
+
+    function hydrateCatalogFromCache() {
+      try {
+        const rawCache = localStorage.getItem(CATALOG_CACHE_KEY);
+        if (!rawCache) return false;
+        const parsed = JSON.parse(rawCache);
+        if (Array.isArray(parsed.products) && parsed.products.length > 0) {
+          applyCatalogData(parsed.products, parsed.vouchers || [], "Stok Tersimpan • Menyegarkan...");
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function fetchCatalog(force = false) {
+      if (isFetchingCatalog) return;
+      if (!force && document.hidden) return; // Hemat kuota server saat tab tidak dilihat
+
+      isFetchingCatalog = true;
       const statusEl = document.getElementById("syncStatusText");
       try {
-        const res = await fetch(APPS_SCRIPT_URL);
+        const res = await fetch(APPS_SCRIPT_URL + "?mode=catalog");
         const data = await res.json();
         const payload = data.data && typeof data.data === "object" ? data.data : data;
 
         if (String(data.status || "").toLowerCase() === "success" && Array.isArray(payload.products)) {
-          allProducts = payload.products;
-          allCodOrders = Array.isArray(payload.codOrders) ? payload.codOrders : [];
-          const today = getTodayDateStr();
-          const rawVouchers = Array.isArray(payload.vouchers) ? payload.vouchers : [];
-          allVouchers = rawVouchers.filter((v) => {
-            const active = v.isActive !== false && String(v.isActive).toUpperCase() !== "FALSE";
-            const rem = (Number(v.quota) || 0) - (Number(v.usedCount) || 0);
-            const dateOk = (!v.startDate || today >= v.startDate) && (!v.endDate || today <= v.endDate);
-            return active && rem > 0 && dateOk;
-          });
-          const navPromoBtn = document.getElementById("navPromoBtn");
-          if (navPromoBtn) {
-            navPromoBtn.textContent = allVouchers.length > 0 ? `🎟️ ${allVouchers.length} Promo` : "🎟️ Promo";
-          }
+          try {
+            localStorage.setItem(
+              CATALOG_CACHE_KEY,
+              JSON.stringify({
+                products: payload.products,
+                vouchers: payload.vouchers || [],
+                savedAt: Date.now()
+              })
+            );
+          } catch (e) {}
+
           const now = new Date();
           const hh = String(now.getHours()).padStart(2, "0");
           const mm = String(now.getMinutes()).padStart(2, "0");
-          statusEl.textContent = "Stok Live • " + hh + ":" + mm;
-          renderCategoryChips();
-          renderCatalog();
-          updateCartSummary();
-        } else {
+          applyCatalogData(payload.products, payload.vouchers || [], "Stok Live • " + hh + ":" + mm);
+        } else if (allProducts.length === 0) {
           statusEl.textContent = "Gagal memuat katalog";
         }
       } catch (err) {
-        statusEl.textContent = "Koneksi terganggu";
-        document.getElementById("catalogContainer").innerHTML =
-          '<div class="loading-state">Gagal terhubung ke server stok. Periksa koneksi internet Anda lalu muat ulang halaman.</div>';
+        if (allProducts.length === 0) {
+          statusEl.textContent = "Koneksi terganggu";
+          document.getElementById("catalogContainer").innerHTML =
+            '<div class="loading-state">Gagal terhubung ke server stok. Periksa koneksi internet Anda lalu muat ulang halaman.</div>';
+        } else {
+          statusEl.textContent = "Mode Offline (Cache)";
+        }
+      } finally {
+        isFetchingCatalog = false;
       }
     }
 
@@ -2063,7 +2293,6 @@
         </div>
       `;
 
-      // Best Seller Horizontal Carousel (Hanya tampil saat Semua kategori & tidak sedang mencari, dan hanya produk stok ready)
       if (selectedCategory === "Semua" && query === "" && readyProducts.length > 0) {
         const bestSellers = [...readyProducts]
           .sort((a, b) => getSoldCount(b) - getSoldCount(a))
@@ -2135,11 +2364,21 @@
     }
 
     function buildProductCard(p, isReady, isBestSeller = false) {
-      const qty = cart[p.id] || 0;
+      const canCarton = hasCartonOption(p);
+      const activeUnit = getSelectedUnit(p);
+      const qtyPcs = Number(cart[makeCartKey(p.id, "PCS")] || 0);
+      const qtyCarton = Number(cart[makeCartKey(p.id, "CARTON")] || 0);
+      const activeQty = activeUnit === "CARTON" ? qtyCarton : qtyPcs;
+
       const validImg = getValidImageUrl(p.imageUrl);
       const emoji = getCategoryEmoji(p.category);
       const soldCount = getSoldCount(p);
-      const promoInfo = getPromoPricing(p);
+      const promoInfo = getPromoPricing(p, activeUnit);
+
+      const displayPrice = getUnitPrice(p, activeUnit);
+      const perCarton = Math.max(1, Number(p.pcsPerCarton) || 1);
+      const stockPcs = Number(p.stockPcs) || 0;
+      const availableCartons = Math.floor(stockPcs / perCarton);
 
       const thumbHtml = validImg
         ? `<img src="${validImg}" alt="${p.name}" loading="lazy" onerror="handleImgError(this, '${emoji}')" />`
@@ -2156,35 +2395,69 @@
           ? `<span class="badge-discount-tag">-${promoInfo.discountPct}%</span>`
           : "";
 
-      const cartonBadge =
-        Number(p.pcsPerCarton) > 1 && Number(p.sellPriceCarton) > 0
-          ? `<span class="badge-grosir">1 Karton (${p.pcsPerCarton} pcs): ${formatRupiah(p.sellPriceCarton)}</span>`
+      const cartonBadge = canCarton
+        ? `<span class="badge-grosir">1 Karton (${perCarton} pcs): ${formatRupiah(p.sellPriceCarton)}</span>`
+        : "";
+
+      const unitSwitcherHtml =
+        isReady && canCarton
+          ? `
+            <div class="unit-switcher">
+              <button
+                type="button"
+                class="unit-tab-btn ${activeUnit === "PCS" ? "active" : ""}"
+                onclick="switchProductUnit('${p.id}', 'PCS')"
+              >
+                Ecer ${qtyPcs > 0 ? `<span class="unit-dot-count">${qtyPcs}</span>` : ""}
+              </button>
+              <button
+                type="button"
+                class="unit-tab-btn ${activeUnit === "CARTON" ? "active carton-mode" : ""}"
+                onclick="switchProductUnit('${p.id}', 'CARTON')"
+              >
+                Karton ${qtyCarton > 0 ? `<span class="unit-dot-count">${qtyCarton}</span>` : ""}
+              </button>
+            </div>
+          `
           : "";
 
+      const priceClass = activeUnit === "CARTON" ? "product-price carton-price" : "product-price";
       const priceHtml = promoInfo.hasStrike
         ? `
           <div class="price-block">
             <div class="product-price-strike">${formatRupiah(promoInfo.strikePrice)}</div>
-            <div class="product-price">${formatRupiah(p.sellPricePcs)}</div>
+            <div class="${priceClass}">${formatRupiah(displayPrice)}</div>
           </div>
         `
         : `
           <div class="price-block">
-            <div class="product-price">${formatRupiah(p.sellPricePcs)}</div>
+            <div class="${priceClass}">${formatRupiah(displayPrice)}</div>
           </div>
         `;
+
+      const stockLabelText = !isReady
+        ? "Stok habis"
+        : activeUnit === "CARTON"
+        ? `Stok: ${availableCartons} Karton (${stockPcs} Pcs)`
+        : `Stok: ${stockPcs} Pcs`;
 
       let actionHtml = "";
       if (!isReady) {
         actionHtml = `<button type="button" class="btn-disabled" disabled>Habis</button>`;
-      } else if (qty === 0) {
-        actionHtml = `<button type="button" class="btn-add" onclick="updateCart('${p.id}', 1)">+ Tambah</button>`;
+      } else if (activeUnit === "CARTON" && availableCartons <= 0 && activeQty === 0) {
+        actionHtml = `<button type="button" class="btn-disabled" disabled>Karton Habis</button>`;
+      } else if (activeQty === 0) {
+        const addBtnClass = activeUnit === "CARTON" ? "btn-add btn-add-carton" : "btn-add";
+        const addBtnLabel = activeUnit === "CARTON" ? "+ 1 Karton" : "+ Tambah";
+        actionHtml = `<button type="button" class="${addBtnClass}" onclick="updateCart('${p.id}', 1, '${activeUnit}')">${addBtnLabel}</button>`;
       } else {
+        const stepperClass = activeUnit === "CARTON" ? "qty-stepper carton-stepper" : "qty-stepper";
+        const qtyDisplay = activeUnit === "CARTON" ? `${activeQty} Krt` : `${activeQty}`;
         actionHtml = `
-          <div class="qty-stepper">
-            <button type="button" class="qty-btn-circle qty-minus" onclick="updateCart('${p.id}', -1)">−</button>
-            <span class="qty-val">${qty}</span>
-            <button type="button" class="qty-btn-circle qty-plus" onclick="updateCart('${p.id}', 1)">+</button>
+          <div class="${stepperClass}">
+            <button type="button" class="qty-btn-circle qty-minus" onclick="updateCart('${p.id}', -1, '${activeUnit}')">−</button>
+            <span class="qty-val">${qtyDisplay}</span>
+            <button type="button" class="qty-btn-circle qty-plus" onclick="updateCart('${p.id}', 1, '${activeUnit}')">+</button>
           </div>
         `;
       }
@@ -2200,9 +2473,10 @@
           <div class="product-body">
             <div class="product-cat">${p.category || "Umum"}</div>
             <div class="product-name">${p.name}</div>
+            ${unitSwitcherHtml}
             ${priceHtml}
             <div class="product-meta-row">
-              <span>${isReady ? "Stok: " + p.stockPcs + " Pcs" : "Stok habis"}</span>
+              <span>${stockLabelText}</span>
               <span class="sold-badge-text">${soldCount} Terjual</span>
             </div>
             <div class="card-action">${actionHtml}</div>
@@ -2215,25 +2489,44 @@
       localStorage.setItem("ki_cart", JSON.stringify(cart));
     }
 
-    function updateCart(productId, delta) {
-      const product = allProducts.find((p) => p.id === productId);
+    function updateCart(productId, delta, unit = "PCS") {
+      const product = allProducts.find((p) => String(p.id) === String(productId));
       if (!product) return;
-      const maxStock = Number(product.stockPcs) || 0;
-      const current = cart[productId] || 0;
-      const next = current + delta;
 
-      if (next <= 0) {
-        delete cart[productId];
-      } else if (next > maxStock) {
-        showFloatingDialog({
-          type: "warning",
-          title: "Batas Stok Tersedia",
-          message: `Maaf, stok <strong>${product.name}</strong> saat ini hanya tersedia <strong>${maxStock} pcs</strong>.`,
-          confirmText: "Oke, Mengerti"
-        });
-        cart[productId] = maxStock;
+      const resolvedUnit = unit === "CARTON" && hasCartonOption(product) ? "CARTON" : "PCS";
+      const key = makeCartKey(productId, resolvedUnit);
+      const perCarton = resolvedUnit === "CARTON" ? Math.max(1, Number(product.pcsPerCarton) || 1) : 1;
+      const maxStockPcs = Number(product.stockPcs) || 0;
+
+      const currentQty = Number(cart[key] || 0);
+      const nextQty = currentQty + delta;
+
+      if (nextQty <= 0) {
+        delete cart[key];
       } else {
-        cart[productId] = next;
+        const otherUnit = resolvedUnit === "CARTON" ? "PCS" : "CARTON";
+        const otherQty = Number(cart[makeCartKey(productId, otherUnit)] || 0);
+        const otherPerUnit = otherUnit === "CARTON" ? Math.max(1, Number(product.pcsPerCarton) || 1) : 1;
+        const otherTotalPcs = otherQty * otherPerUnit;
+
+        const maxAllowedForThisUnit = Math.max(0, Math.floor((maxStockPcs - otherTotalPcs) / perCarton));
+
+        if (nextQty > maxAllowedForThisUnit) {
+          const unitName = resolvedUnit === "CARTON" ? "karton" : "pcs";
+          showFloatingDialog({
+            type: "warning",
+            title: "Batas Stok Tersedia",
+            message: `Maaf, stok <strong>${product.name}</strong> yang tersisa saat ini hanya mencukupi maksimal <strong>${maxAllowedForThisUnit} ${unitName}</strong> (total stok gudang ${maxStockPcs} pcs).`,
+            confirmText: "Oke, Mengerti"
+          });
+          if (maxAllowedForThisUnit > 0) {
+            cart[key] = maxAllowedForThisUnit;
+          } else {
+            delete cart[key];
+          }
+        } else {
+          cart[key] = nextQty;
+        }
       }
 
       saveCart();
@@ -2263,14 +2556,20 @@
     }
 
     function updateCartSummary() {
-      let totalQty = 0;
+      let totalQtyPackages = 0;
+      let totalCartons = 0;
+      let totalPcs = 0;
       let totalPrice = 0;
 
-      Object.keys(cart).forEach((id) => {
-        const prod = allProducts.find((p) => p.id === id);
-        if (prod) {
-          totalQty += cart[id];
-          totalPrice += cart[id] * Number(prod.sellPricePcs || 0);
+      Object.keys(cart).forEach((key) => {
+        const { productId, unit } = parseCartKey(key);
+        const prod = allProducts.find((p) => String(p.id) === String(productId));
+        const qty = Number(cart[key] || 0);
+        if (prod && qty > 0) {
+          totalQtyPackages += qty;
+          if (unit === "CARTON") totalCartons += qty;
+          else totalPcs += qty;
+          totalPrice += qty * getUnitPrice(prod, unit);
         }
       });
 
@@ -2291,7 +2590,15 @@
       }
 
       const finalPay = Math.max(0, totalPrice - discountAmount);
-      document.getElementById("floatCartItems").textContent = totalQty + " barang di keranjang";
+
+      let countText = `${totalQtyPackages} barang di keranjang`;
+      if (totalCartons > 0 && totalPcs > 0) {
+        countText = `${totalCartons} Karton & ${totalPcs} Ecer di keranjang`;
+      } else if (totalCartons > 0) {
+        countText = `${totalCartons} Karton di keranjang`;
+      }
+
+      document.getElementById("floatCartItems").textContent = countText;
       document.getElementById("floatCartTotal").textContent = formatRupiah(finalPay);
       document.getElementById("modalSubtotalPrice").textContent = formatRupiah(totalPrice);
       document.getElementById("modalTotalPrice").textContent = formatRupiah(finalPay);
@@ -2313,7 +2620,7 @@
       }
 
       const floatWrap = document.getElementById("floatingCart");
-      if (totalQty > 0) {
+      if (totalQtyPackages > 0) {
         floatWrap.classList.remove("hidden");
       } else {
         floatWrap.classList.add("hidden");
@@ -2392,32 +2699,43 @@
 
     function renderCartModalItems() {
       const container = document.getElementById("cartItemsContainer");
-      const ids = Object.keys(cart);
+      const keys = Object.keys(cart).filter((k) => Number(cart[k]) > 0);
 
-      if (ids.length === 0) {
+      if (keys.length === 0) {
         container.innerHTML =
           '<p style="text-align:center; color:var(--text-muted); padding:16px 0; font-size:14.5px;">Keranjang masih kosong.</p>';
         return;
       }
 
-      container.innerHTML = ids
-        .map((id) => {
-          const p = allProducts.find((item) => item.id === id);
+      container.innerHTML = keys
+        .map((key) => {
+          const { productId, unit } = parseCartKey(key);
+          const p = allProducts.find((item) => String(item.id) === String(productId));
           if (!p) return "";
-          const qty = cart[id];
-          const subtotal = qty * Number(p.sellPricePcs || 0);
+          const qty = Number(cart[key] || 0);
+          const unitPrice = getUnitPrice(p, unit);
+          const subtotal = qty * unitPrice;
+          const perCarton = Math.max(1, Number(p.pcsPerCarton) || 1);
+
+          const unitTag =
+            unit === "CARTON"
+              ? `<span class="cart-unit-pill pill-unit-carton">Karton (${perCarton} pcs)</span>`
+              : `<span class="cart-unit-pill pill-unit-pcs">Ecer</span>`;
+
+          const stepperClass = unit === "CARTON" ? "qty-stepper carton-stepper" : "qty-stepper";
+
           return `
             <div class="cart-item-row">
               <div style="flex:1; min-width:0;">
-                <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${qty}x ${p.name}</div>
-                <div style="color:var(--text-muted); font-size:13px;">@ ${formatRupiah(p.sellPricePcs)}</div>
+                <div style="font-weight:700; line-height:1.3;">${qty}x ${p.name} ${unitTag}</div>
+                <div style="color:var(--text-muted); font-size:13px;">@ ${formatRupiah(unitPrice)} / ${unit === "CARTON" ? "karton" : "pcs"}</div>
               </div>
-              <div class="qty-stepper" style="width:106px; min-height:38px;">
-                <button type="button" class="qty-btn-circle qty-minus" style="width:30px;height:30px;" onclick="updateCart('${p.id}', -1)">−</button>
+              <div class="${stepperClass}" style="width:106px; min-height:38px;">
+                <button type="button" class="qty-btn-circle qty-minus" style="width:30px;height:30px;" onclick="updateCart('${p.id}', -1, '${unit}')">−</button>
                 <span class="qty-val">${qty}</span>
-                <button type="button" class="qty-btn-circle qty-plus" style="width:30px;height:30px;" onclick="updateCart('${p.id}', 1)">+</button>
+                <button type="button" class="qty-btn-circle qty-plus" style="width:30px;height:30px;" onclick="updateCart('${p.id}', 1, '${unit}')">+</button>
               </div>
-              <div style="font-weight:800; width:86px; text-align:right; color:var(--primary-dark);">${formatRupiah(subtotal)}</div>
+              <div style="font-weight:800; width:88px; text-align:right; color:${unit === "CARTON" ? "#B45309" : "var(--primary-dark)"};">${formatRupiah(subtotal)}</div>
             </div>
           `;
         })
@@ -2442,8 +2760,10 @@
     }
 
     async function submitOrderAndOpenWA() {
-      const ids = Object.keys(cart);
-      if (ids.length === 0) {
+      if (isSubmittingOrder) return;
+
+      const keys = Object.keys(cart).filter((k) => Number(cart[k]) > 0);
+      if (keys.length === 0) {
         showFloatingDialog({
           type: "warning",
           title: "Keranjang Kosong",
@@ -2489,145 +2809,168 @@
 
       localStorage.setItem("ki_customer", JSON.stringify({ name, phone: cleanPhone, address }));
 
+      isSubmittingOrder = true;
       const btn = document.getElementById("btnSubmitOrder");
       btn.disabled = true;
       btn.textContent = "Mencatat Pesanan...";
 
-      let waLines = [];
-      let orderItemsJson = [];
-      let grandTotal = 0;
-
-      ids.forEach((id, idx) => {
-        const p = allProducts.find((item) => item.id === id);
-        if (p) {
-          const qty = cart[id];
-          const price = Number(p.sellPricePcs || 0);
-          const sub = qty * price;
-          grandTotal += sub;
-          waLines.push(`${idx + 1}. ${p.name} (${qty}x @ ${formatRupiah(price)}) = ${formatRupiah(sub)}`);
-          orderItemsJson.push({
-            itemId: p.id,
-            name: p.name,
-            qty: qty,
-            price: price
-          });
-        }
-      });
-
-      let voucherDiscount = 0;
-      let usedVoucherCode = "";
-      if (appliedVoucher) {
-        const vCheck = evaluateVoucher(appliedVoucher, grandTotal);
-        if (vCheck.valid) {
-          voucherDiscount = vCheck.discount;
-          usedVoucherCode = appliedVoucher.code;
-        }
-      }
-      const netGrandTotal = Math.max(0, grandTotal - voucherDiscount);
-
-      const orderId = "ord_" + Date.now();
-      const dt = getDeliveryDateAndTime();
-      const mapsSuffix = deliveryMode === "DELIVERY" && customerMapsUrl ? ` | Maps: ${customerMapsUrl}` : "";
-      const finalAddress =
-        deliveryMode === "PICKUP"
-          ? "[AMBIL SENDIRI DI TOKO]" + (note ? " - " + note : "")
-          : address + (note ? ` (Catatan: ${note})` : "") + mapsSuffix;
-
-      const codPayload = {
-        action: "ADD_COD_ORDER",
-        order: {
-          id: orderId,
-          customerName: name,
-          customerPhone: cleanPhone,
-          address: finalAddress,
-          deliveryDate: dt.date,
-          deliveryTime: dt.time,
-          routeSeq: allCodOrders.length + 1,
-          shippingFee: 0,
-          voucherCode: usedVoucherCode,
-          discountAmount: voucherDiscount,
-          totalAmount: netGrandTotal,
-          status: "WEB_NEW",
-          source: "WEB",
-          items: orderItemsJson,
-          createdAt: new Date().toISOString().slice(0, 10)
-        }
-      };
-
       try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify(codPayload)
+        let waLines = [];
+        let orderItemsJson = [];
+        let grandTotal = 0;
+
+        keys.forEach((key, idx) => {
+          const { productId, unit } = parseCartKey(key);
+          const p = allProducts.find((item) => String(item.id) === String(productId));
+          if (p) {
+            const qty = Number(cart[key] || 0);
+            const unitPrice = getUnitPrice(p, unit);
+            const sub = qty * unitPrice;
+            grandTotal += sub;
+
+            if (unit === "CARTON") {
+              const perCarton = Math.max(1, Number(p.pcsPerCarton) || 1);
+              const totalPcsDeducted = qty * perCarton;
+              const effectiveUnitPricePcs = Number((sub / totalPcsDeducted).toFixed(2));
+              waLines.push(
+                `${idx + 1}. ${p.name} [KARTON isi ${perCarton} pcs] (${qty} karton @ ${formatRupiah(unitPrice)}) = ${formatRupiah(sub)}`
+              );
+              orderItemsJson.push({
+                itemId: p.id,
+                name: `${p.name} [${qty} Karton isi ${perCarton} pcs]`,
+                qty: totalPcsDeducted,
+                price: effectiveUnitPricePcs
+              });
+            } else {
+              waLines.push(
+                `${idx + 1}. ${p.name} [Ecer] (${qty}x @ ${formatRupiah(unitPrice)}) = ${formatRupiah(sub)}`
+              );
+              orderItemsJson.push({
+                itemId: p.id,
+                name: p.name,
+                qty: qty,
+                price: unitPrice
+              });
+            }
+          }
         });
-      } catch (e) {
-        console.warn("Sync COD background warning:", e);
-      }
 
-      saveOrderHistoryId(orderId);
-
-      const methodLabel =
-        deliveryMode === "DELIVERY"
-          ? `Diantar ke Alamat (Slot: ${selectedSlot})`
-          : "Ambil Sendiri di Toko";
-
-      let message = `*PESANAN BARU - KELONTONGINSTYLE*\n`;
-      message += `*ID Pesanan:* ${orderId}\n`;
-      message += `----------------------------------\n`;
-      message += `*Nama:* ${name}\n`;
-      message += `*No. WA:* ${cleanPhone}\n`;
-      message += `*Layanan:* ${methodLabel}\n`;
-      if (deliveryMode === "DELIVERY") {
-        message += `*Alamat:* ${address}\n`;
-        if (customerMapsUrl) {
-          message += `*Titik Maps:* ${customerMapsUrl}\n`;
+        let voucherDiscount = 0;
+        let usedVoucherCode = "";
+        if (appliedVoucher) {
+          const vCheck = evaluateVoucher(appliedVoucher, grandTotal);
+          if (vCheck.valid) {
+            voucherDiscount = vCheck.discount;
+            usedVoucherCode = appliedVoucher.code;
+          }
         }
-      }
-      if (note) message += `*Catatan:* ${note}\n`;
-      message += `----------------------------------\n`;
-      message += `*Rincian Belanja:*\n${waLines.join("\n")}\n`;
-      message += `----------------------------------\n`;
-      if (voucherDiscount > 0) {
-        message += `Subtotal: ${formatRupiah(grandTotal)}\n`;
-        message += `Voucher (${usedVoucherCode}): -${formatRupiah(voucherDiscount)}\n`;
-      }
-      message += `*TOTAL ESTIMASI: ${formatRupiah(netGrandTotal)}*\n`;
-      message += `_Lacak status pesanan di web Kelontonginstyle menggunakan ID Pesanan di atas._\n\n`;
-      message += `Mohon segera diproses ya kak. Terima kasih!`;
+        const netGrandTotal = Math.max(0, grandTotal - voucherDiscount);
 
-      const waUrl = `https://wa.me/${STORE_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+        const orderId = "ord_" + Date.now();
+        const dt = getDeliveryDateAndTime();
+        const mapsSuffix = deliveryMode === "DELIVERY" && customerMapsUrl ? ` | Maps: ${customerMapsUrl}` : "";
+        const finalAddress =
+          deliveryMode === "PICKUP"
+            ? "[AMBIL SENDIRI DI TOKO]" + (note ? " - " + note : "")
+            : address + (note ? ` (Catatan: ${note})` : "") + mapsSuffix;
 
-      cart = {};
-      appliedVoucher = null;
-      const vInput = document.getElementById("voucherCodeInput");
-      if (vInput) vInput.value = "";
-      const vFb = document.getElementById("voucherFeedback");
-      if (vFb) vFb.style.display = "none";
-      saveCart();
-      renderCatalog();
-      updateCartSummary();
-      closeModal("cartModal");
+        const codPayload = {
+          action: "ADD_COD_ORDER",
+          order: {
+            id: orderId,
+            customerName: name,
+            customerPhone: cleanPhone,
+            address: finalAddress,
+            deliveryDate: dt.date,
+            deliveryTime: dt.time,
+            routeSeq: 0, // Ditentukan otomatis oleh server agar tidak bentrok saat ramai
+            shippingFee: 0,
+            voucherCode: usedVoucherCode,
+            discountAmount: voucherDiscount,
+            totalAmount: netGrandTotal,
+            status: "WEB_NEW",
+            source: "WEB",
+            items: orderItemsJson,
+            createdAt: new Date().toISOString().slice(0, 10)
+          }
+        };
 
-      btn.disabled = false;
-      btn.textContent = "Pesan & Kirim ke WhatsApp";
-
-      showFloatingDialog({
-        type: "success",
-        title: "Pesanan Berhasil Dicatat!",
-        message: "Simpan <strong>ID Pesanan</strong> di bawah untuk melacak status pengiriman, lalu lanjutkan kirim rincian ke WhatsApp toko.",
-        orderCode: orderId,
-        confirmText: "Lanjut ke WhatsApp →",
-        confirmStyle: "wa",
-        dismissible: false,
-        onConfirm: () => {
-          window.open(waUrl, "_blank");
-          setTimeout(fetchCatalog, 2500);
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(codPayload)
+          });
+        } catch (e) {
+          console.warn("Sync COD background warning:", e);
         }
-      });
+
+        saveOrderHistoryId(orderId);
+
+        const methodLabel =
+          deliveryMode === "DELIVERY"
+            ? `Diantar ke Alamat (Slot: ${selectedSlot})`
+            : "Ambil Sendiri di Toko";
+
+        let message = `*PESANAN BARU - KELONTONGINSTYLE*\n`;
+        message += `*ID Pesanan:* ${orderId}\n`;
+        message += `----------------------------------\n`;
+        message += `*Nama:* ${name}\n`;
+        message += `*No. WA:* ${cleanPhone}\n`;
+        message += `*Layanan:* ${methodLabel}\n`;
+        if (deliveryMode === "DELIVERY") {
+          message += `*Alamat:* ${address}\n`;
+          if (customerMapsUrl) {
+            message += `*Titik Maps:* ${customerMapsUrl}\n`;
+          }
+        }
+        if (note) message += `*Catatan:* ${note}\n`;
+        message += `----------------------------------\n`;
+        message += `*Rincian Belanja:*\n${waLines.join("\n")}\n`;
+        message += `----------------------------------\n`;
+        if (voucherDiscount > 0) {
+          message += `Subtotal: ${formatRupiah(grandTotal)}\n`;
+          message += `Voucher (${usedVoucherCode}): -${formatRupiah(voucherDiscount)}\n`;
+        }
+        message += `*TOTAL ESTIMASI: ${formatRupiah(netGrandTotal)}*\n`;
+        message += `_Lacak status pesanan di web Kelontonginstyle menggunakan ID Pesanan di atas._\n\n`;
+        message += `Mohon segera diproses ya kak. Terima kasih!`;
+
+        const waUrl = `https://wa.me/${STORE_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        cart = {};
+        appliedVoucher = null;
+        const vInput = document.getElementById("voucherCodeInput");
+        if (vInput) vInput.value = "";
+        const vFb = document.getElementById("voucherFeedback");
+        if (vFb) vFb.style.display = "none";
+        saveCart();
+        renderCatalog();
+        updateCartSummary();
+        closeModal("cartModal");
+
+        showFloatingDialog({
+          type: "success",
+          title: "Pesanan Berhasil Dicatat!",
+          message: "Simpan <strong>ID Pesanan</strong> di bawah untuk melacak status pengiriman, lalu lanjutkan kirim rincian ke WhatsApp toko.",
+          orderCode: orderId,
+          confirmText: "Lanjut ke WhatsApp →",
+          confirmStyle: "wa",
+          dismissible: false,
+          onConfirm: () => {
+            window.open(waUrl, "_blank");
+            setTimeout(() => fetchCatalog(true), 2500);
+          }
+        });
+      } finally {
+        isSubmittingOrder = false;
+        btn.disabled = false;
+        btn.textContent = "Pesan & Kirim ke WhatsApp";
+      }
     }
 
-    // ==================== FITUR LACAK STATUS ORDER (BY ID PESANAN) ====================
+    // ==================== FITUR LACAK STATUS ORDER (ENDPOINT KHUSUS PER ID) ====================
     function renderRecentOrderChips() {
       const savedIds = JSON.parse(localStorage.getItem("ki_order_ids") || "[]");
       const wrap = document.getElementById("recentOrderIdsWrap");
@@ -2684,24 +3027,31 @@
 
       container.innerHTML = '<div class="loading-state" style="padding:20px;">Mencari data pesanan di server...</div>';
 
-      await fetchCatalog();
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?mode=track&orderId=${encodeURIComponent(rawInput)}`);
+        const data = await res.json();
+        const foundOrder = data && data.order ? data.order : null;
 
-      const target = rawInput.toLowerCase();
-      const matched = allCodOrders.filter((o) => String(o.id || "").trim().toLowerCase() === target);
+        if (!foundOrder) {
+          container.innerHTML = `
+            <div class="loading-state" style="padding:24px 14px;">
+              ID Pesanan <strong>${rawInput}</strong> tidak ditemukan.<br/>
+              <span style="font-size:13px;">Pastikan penulisan huruf dan angka sesuai dengan bukti pesanan di WhatsApp.</span>
+            </div>
+          `;
+          return;
+        }
 
-      if (matched.length === 0) {
+        saveOrderHistoryId(foundOrder.id);
+        renderRecentOrderChips();
+        container.innerHTML = buildTrackingCard(foundOrder);
+      } catch (err) {
         container.innerHTML = `
           <div class="loading-state" style="padding:24px 14px;">
-            ID Pesanan <strong>${rawInput}</strong> tidak ditemukan.<br/>
-            <span style="font-size:13px;">Pastikan penulisan huruf dan angka sesuai dengan bukti pesanan di WhatsApp.</span>
+            Gagal terhubung ke server pelacakan. Periksa koneksi internet Anda lalu coba lagi.
           </div>
         `;
-        return;
       }
-
-      saveOrderHistoryId(matched[0].id);
-      renderRecentOrderChips();
-      container.innerHTML = matched.map((o) => buildTrackingCard(o)).join("");
     }
 
     function buildTrackingCard(o) {
@@ -2785,9 +3135,15 @@
       `;
     }
 
-    // Inisialisasi awal
-    fetchCatalog();
-    setInterval(fetchCatalog, 30000);
+    // Inisialisasi awal: Muat cache lokal dulu (instan), lalu segarkan dari server
+    hydrateCatalogFromCache();
+    fetchCatalog(true);
+
+    // Sinkronisasi hemat kuota setiap 90 detik (hanya saat layar/tab aktif)
+    setInterval(() => fetchCatalog(false), 90000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) fetchCatalog(false);
+    });
   </script>
 </body>
 </html>
