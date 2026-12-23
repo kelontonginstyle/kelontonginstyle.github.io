@@ -1046,6 +1046,27 @@
       color: var(--primary-dark);
     }
 
+    /* Payment COD Only Card */
+    .payment-cod-box {
+      border: 1.5px solid var(--wa-green);
+      background: var(--mint-soft);
+      color: var(--wa-green-dark);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .payment-cod-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #065F46;
+      margin-top: 2px;
+    }
+
     /* Time Slot Pills */
     .slot-grid {
       display: flex;
@@ -1607,6 +1628,17 @@
         <div class="form-group">
           <label class="form-label">Pilih Slot Jam Antar</label>
           <div class="slot-grid" id="slotGrid"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Metode Pembayaran</label>
+        <div class="payment-cod-box">
+          <span style="font-size: 20px;">💵</span>
+          <div>
+            <div>Bayar Ketika Barang Sampai (COD)</div>
+            <div class="payment-cod-sub">Saat ini hanya melayani pembayaran COD.</div>
+          </div>
         </div>
       </div>
 
@@ -2919,6 +2951,7 @@
         message += `*Nama:* ${name}\n`;
         message += `*No. WA:* ${cleanPhone}\n`;
         message += `*Layanan:* ${methodLabel}\n`;
+        message += `*Pembayaran:* Bayar Ketika Barang Sampai (COD)\n`;
         if (deliveryMode === "DELIVERY") {
           message += `*Alamat:* ${address}\n`;
           if (customerMapsUrl) {
